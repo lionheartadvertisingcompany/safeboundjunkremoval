@@ -15,7 +15,7 @@ export interface Props {
 const {
   idPrefix = 'hero',
   heading = 'Get Your Free Junk Removal Quote',
-  subheading = 'Tell us what you need hauled — receive an upfront estimate in minutes.',
+  subheading = 'Tell us what needs to go and get an upfront estimate fast.',
   defaultService = '',
   defaultCity = '',
   defaultZip = '',
@@ -143,10 +143,10 @@ const {
   </form>
 
   <div class="form-success-box" role="status" aria-live="polite">
-    <h3 style="margin: 0 0 8px; color: var(--sb-blue);">Quote Request Received — Reference #<span class="sb-ref-id"></span></h3>
+    <h3 style="margin: 0 0 8px; color: var(--sb-blue);">Quote Request Received (Ref #<span class="sb-ref-id"></span>)</h3>
     <p class="sb-success-summary" style="margin: 0 0 14px; font-size: 0.94rem; color: var(--sb-ink);"></p>
     <p style="margin: 0 0 16px; font-size: 0.88rem; color: var(--sb-muted);">
-      Our West Palm Beach dispatch team reviews every quote within 15 minutes during business hours ({SITE.hours.display}). Need an immediate truck today?
+      Our West Palm Beach dispatch desk looks over every request within 15 minutes during open hours ({SITE.hours.display}). Want a truck today?
     </p>
     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
       <a href={SITE.phoneHref} class="btn btn-primary btn-sm">Call Dispatch: {SITE.phoneDisplay}</a>
@@ -193,7 +193,7 @@ const {
               zipStatus.textContent = '✓ Confirmed! Same-day trucks serve ' + PBC_ZIPS[val] + ' (' + val + ').';
               zipStatus.className = 'zip-status valid';
             } else {
-              zipStatus.textContent = 'Outside standard 25-mile radius — submit for custom dispatch availability.';
+              zipStatus.textContent = 'Outside our usual 25-mile loop. Send it anyway and we will check dispatch availability.';
               zipStatus.className = 'zip-status warn';
             }
           } else {

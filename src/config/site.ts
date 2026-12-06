@@ -13,7 +13,7 @@ export const SITE = {
     whiteBgJpg: '/images/logo/safebound-logo-white-bg.jpg',
     width: 916,
     height: 556,
-    alt: 'Safebound Junk Removal — SAFE With Safebound',
+    alt: 'Safebound Junk Removal, SAFE With Safebound',
   },
   colors: {
     brandBlue: '#0660AA',

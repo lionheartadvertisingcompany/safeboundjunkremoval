@@ -89,45 +89,45 @@ const schemaGraph = [
           <table class="data-table">
             <thead>
               <tr>
-                <th>{loc.city}, FL Dispatch Profile</th>
-                <th>Local Safebound Details</th>
+                <th>{loc.city} Info</th>
+                <th>Local Details</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>ZIP Codes Served</strong></td>
+                <td><strong>ZIP Codes</strong></td>
                 <td>{loc.zips.join(', ')}</td>
               </tr>
               <tr>
-                <td><strong>Typical Truck Dispatch Time</strong></td>
-                <td>{loc.driveMinutes} from West Palm Beach HQ ({SITE.address.street})</td>
+                <td><strong>Drive Time</strong></td>
+                <td>{loc.driveMinutes} from WPB HQ</td>
               </tr>
               <tr>
-                <td><strong>Key Neighborhoods &amp; Corridors</strong></td>
+                <td><strong>Neighborhoods</strong></td>
                 <td>{loc.neighborhoods.join(', ')}</td>
               </tr>
               <tr>
-                <td><strong>Nearest Recycling / Transfer Facility</strong></td>
+                <td><strong>Nearest SWA</strong></td>
                 <td>{loc.nearestSwaStation}</td>
               </tr>
               <tr>
-                <td><strong>Primary Local Donation Partner</strong></td>
+                <td><strong>Donation Bay</strong></td>
                 <td>{loc.nearestDonationPartner}</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>{loc.city} Municipal Bulk Pickup vs. Safebound Full-Service Hauling</h2>
+        <h2>{loc.city} Bulk Pickup vs. Safebound Hauling</h2>
         <p>{loc.municipalTrashSummary}</p>
 
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Comparison Factor</th>
-                <th>Safebound Junk Removal</th>
-                <th>{loc.city} Curbside Bulk Pickup</th>
+                <th>Factor</th>
+                <th>Safebound</th>
+                <th>{loc.city} Curbside</th>
               </tr>
             </thead>
             <tbody>
@@ -158,7 +158,7 @@ const schemaGraph = [
           </section>
         ))}
 
-        <h2>Nearby Palm Beach Communities We Also Serve</h2>
+        <h2>Nearby Palm Beach Towns</h2>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
           {nearbyCities.map((near) => (
             <a href={`/locations/${near.slug}/`} class="city-pill" style="text-decoration: none; padding: 9px 14px;">
@@ -185,7 +185,7 @@ const schemaGraph = [
         <div class="step-card" style="padding: 20px;">
           <h3 style="margin-bottom: 10px;">Direct {loc.city} Dispatch</h3>
           <p style="margin: 0 0 10px; font-size: 0.9rem;">
-            Speak directly with our West Palm Beach scheduling desk—never an out-of-state call center.
+            Talk straight to our West Palm Beach scheduling desk, never an out-of-state call center.
           </p>
           <a href={SITE.phoneHref} class="btn btn-black btn-block btn-sm">Call {SITE.phoneDisplay}</a>
         </div>

@@ -7,24 +7,24 @@ import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from 
 
 const contactFaqs = [
   {
-    question: 'How fast will Safebound respond to my online quote request?',
+    question: 'How fast will Safebound reply to my online quote request?',
     answer:
-      'During operating hours (7:00 AM – 8:00 PM daily), our local West Palm Beach dispatch team reviews and responds to quote requests within 15 minutes via call or text. Submissions sent overnight are prioritized first thing at 7:00 AM.',
+      "During open hours (7:00 AM to 8:00 PM daily), our West Palm Beach dispatch desk replies within 15 minutes by call or text. Anything sent overnight gets answered first thing at 7:00 AM.",
   },
   {
-    question: 'Can I text photos of my junk for a faster estimate?',
+    question: 'Can I text photos of my pile for a faster estimate?',
     answer:
-      'Yes! You can attach smartphone photos right inside the form on this page or call (561) 510-7191 and our dispatcher will provide a direct SMS photo-quote number so you get an accurate price range in minutes.',
+      "You sure can. Attach photos right inside the form on this page, or call (561) 510-7191 and we'll give you our direct text-quote line so you can get a solid price range in minutes.",
   },
   {
     question: 'What payment methods does Safebound Junk Removal accept?',
     answer:
-      'We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover), Zelle, cash, and corporate checks for pre-approved commercial accounts and property management companies—always payable only after your space is swept clean.',
+      "We take all major credit and debit cards (Visa, Mastercard, American Express, Discover), Zelle, cash, and company checks for approved commercial or property-management accounts. You don't pay a penny until the job is done and swept clean.",
   },
   {
-    question: 'Do I have to be home for curbside junk pickup?',
+    question: 'Do I have to be home for a driveway or curbside pickup?',
     answer:
-      'Not necessarily. If your items are staged safely in your driveway, carport, or side yard, we can text you a firm quote upon arrival, haul everything away once you approve, text you a spotless after-photo, and process payment securely online.',
+      "Not if you don't want to wait around. Stage the pile in your driveway, carport, or side yard, and we'll text you a firm price when we pull up. Once you reply OK, we haul it, text you a clean after-photo, and send a secure payment link.",
   },
 ];
 
@@ -57,7 +57,7 @@ const schemaGraph = [
       <span class="eyebrow eyebrow-dark">15-Minute Local Dispatch Response • 7 Days a Week</span>
       <h1>Request Your Free Junk Removal Quote</h1>
       <p class="lead">
-        Tell us specifically what you need removed, verify your Palm Beach ZIP code, and optionally attach photos for the fastest, most accurate estimate in West Palm Beach.
+        Tell us what needs to go, check your Palm Beach ZIP code, and attach a quick photo if you'd like. We'll reply with an honest local estimate fast.
       </p>
     </div>
   </section>
@@ -68,14 +68,14 @@ const schemaGraph = [
         <QuoteForm
           idPrefix="contact"
           heading="Custom Junk Removal Request Form"
-          subheading="Select your exact service and load size—zero obligation, firm upfront price before lifting."
+          subheading="Pick your exact service and load size. No obligation, and firm pricing before we lift."
         />
       </div>
 
       <div style="display: grid; gap: 22px;">
         <div class="step-card">
           <span class="eyebrow">West Palm Beach Dispatch HQ</span>
-          <h2 style="font-size: 1.45rem; margin-bottom: 14px;">Speak Directly With Our Local Team</h2>
+          <h2 style="font-size: 1.45rem; margin-bottom: 14px;">Talk Directly With Our Local Desk</h2>
           <p style="margin: 0 0 12px;">
             <strong>Phone (Call or Text):</strong><br />
             <a href={SITE.phoneHref} style="font-size: 1.35rem; font-weight: 800; font-family: var(--font-display);">{SITE.phoneDisplay}</a>
@@ -90,25 +90,25 @@ const schemaGraph = [
           </p>
           <p style="margin: 0;">
             <strong>Operating Hours:</strong><br />
-            {SITE.hours.display} (Same-Day Slots Available)
+            {SITE.hours.display} (Same-Day Slots Open)
           </p>
         </div>
 
         <div class="step-card" style="background: var(--sb-blue-50); border-color: var(--sb-blue-200);">
           <h3 style="margin-bottom: 10px;">What Happens Next?</h3>
           <ol style="margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.94rem; color: var(--sb-ink);">
-            <li><strong>Instant Review:</strong> Our West Palm Beach dispatcher reviews your items, photos, and ZIP code within 15 minutes.</li>
-            <li><strong>2-Hour Arrival Window:</strong> Pick a same-day or next-day slot that fits your schedule (plus a 20-minute arrival text).</li>
-            <li><strong>Firm On-Site Price:</strong> Approve your all-inclusive quote on site—only pay once your junk is gone and swept spotless.</li>
+            <li><strong>Fast Local Review:</strong> Our West Palm Beach dispatcher looks over your items, photos, and ZIP within 15 minutes.</li>
+            <li><strong>2-Hour Arrival Window:</strong> Pick a same-day or next-day slot that fits your day, with a 20-minute heads-up text.</li>
+            <li><strong>Firm On-Site Price:</strong> Approve your all-in quote in person and only pay once the junk is gone and the floor is swept.</li>
           </ol>
         </div>
 
         <div class="step-card">
           <h3 style="margin-bottom: 10px;">Commercial, Realtor &amp; HOA Accounts</h3>
           <p style="margin: 0 0 12px; font-size: 0.93rem;">
-            Managing multi-unit <a href="/services/property-cleanouts/">eviction or foreclosure cleanouts</a>, <a href="/services/estate-cleanouts/">estate turnovers</a>, or <a href="/services/commercial-junk-removal/">office liquidations</a> across Palm Beach County? Ask our desk about priority commercial scheduling, Net-15 billing, and same-day COI certificates.
+            Coordinating <a href="/services/property-cleanouts/">eviction or foreclosure cleanouts</a>, <a href="/services/estate-cleanouts/">estate turnovers</a>, or <a href="/services/commercial-junk-removal/">office strip-outs</a> across Palm Beach County? Ask our desk about priority commercial scheduling, Net-15 billing, and same-day COI certificates.
           </p>
-          <a href="/locations/" class="btn btn-outline btn-sm">Verify All 38 Service Cities →</a>
+          <a href="/locations/" class="btn btn-outline btn-sm">Check All 38 Service Cities →</a>
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@ const schemaGraph = [
 
   <FaqSection
     title="Booking & Quote FAQs"
-    subtitle="Everything you need to know about scheduling, payment methods, and contactless curbside pickup."
+    subtitle="Quick answers on response times, payment options, and contactless curbside pickup."
     faqs={contactFaqs}
   />
 </BaseLayout>

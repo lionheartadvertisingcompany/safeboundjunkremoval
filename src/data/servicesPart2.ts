@@ -18,9 +18,9 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'landscaping debris pickup near me',
     ],
     heroLead:
-      'Reclaim your lawn after heavy pruning or tropical storms with same-day yard waste removal across West Palm Beach and Palm Beach County. Our 18-cubic-yard crews load palm fronds, downed branches, and broken fencing straight from your yard.',
+      "Summer squalls and big tree trims wreck a yard fast. We'll clear palm fronds, downed limbs, and busted fencing across West Palm Beach and Palm Beach County the same day. Our 18-cubic-yard crews load straight from your yard.",
     cardSummary:
-      'Same-day clearing of palm fronds, tree limbs, hurricane brush, downed fencing, and bagged landscaping waste across Palm Beach County.',
+      'Same-day hauling of palm fronds, tree limbs, hurricane brush, downed fencing, and bagged yard waste across Palm Beach County.',
     startingPrice: '$179',
     turnaroundBadge: 'Same-Day Storm Dispatch',
     image: '/images/services/yard-waste-storm-debris.webp',
@@ -29,7 +29,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'How quickly can Safebound clear yard waste and storm debris in West Palm Beach?',
     quickAnswer:
-      'Safebound Junk Removal dispatches 18-cubic-yard dump trucks from our Southern Boulevard headquarters for same-day or next-day yard waste and hurricane debris removal across West Palm Beach and Palm Beach County. Starting at $179, our insured crew loads palm fronds, tree branches, and storm-damaged fencing directly from your yard—bypassing strict 6-cubic-yard SWA curbside limits.',
+      "We dispatch 18-cubic-yard dump trucks from our Southern Boulevard headquarters for same-day or next-day yard waste and storm debris removal across Palm Beach County. Jobs start at $179. Our insured crew loads palm fronds, thick limbs, and broken fencing right from your yard, so you don't hit SWA's 6-cubic-yard curbside cap.",
     itemsAccepted: [
       'Royal and coconut palm fronds',
       'Downed tree limbs and trunks',
@@ -69,33 +69,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'Why Palm Beach County Curbsides Leave Yard Piles Behind',
         paragraphs: [
-          'The Solid Waste Authority of Palm Beach County enforces strict vegetative collection limits: piles cannot exceed six cubic yards per week, limbs must be cut under six feet and weigh less than fifty pounds, and contractor-cut debris is excluded altogether. Mixing a single treated fence picket or concrete paver into a brush pile triggers an instant red-tag rejection.',
-          'When HOA boards in Wellington, Royal Palm Beach, Palm Beach Gardens, or West Palm Beach send violation notices after a summer squall, waiting weeks for municipal grapples is not an option. Safebound removes oversized, tangled, and mixed yard waste in one prompt visit so your swale and lawn stay compliant.',
+          "Palm Beach County's Solid Waste Authority trucks are picky about green waste. Curbside piles can't top six cubic yards a week. Limbs must be cut under six feet and fifty pounds, and city crews won't touch piles left by paid tree trimmers. Toss one treated fence picket or paver into the brush, and they'll slap a red tag on it.",
+          "HOAs in Wellington, Royal Palm Beach, Palm Beach Gardens, and West Palm Beach act fast after storms. Once a violation notice lands in your mailbox, waiting three weeks for a grapple truck won't cut it. We'll haul oversized, tangled, and mixed yard piles in one visit. Your swale stays clear.",
         ],
         bullets: [
-          'No cutting limbs to 6-foot lengths or bundling heavy fronds yourself',
-          'Mixed loads of green brush, broken wood fencing, and patio debris hauled together',
-          'Direct backyard, side-gate, and swale pickup with thorough rake-and-sweep finish',
-          'Priority post-storm mobilization from 6051 Southern Blvd #400, West Palm Beach',
+          "Don't cut branches to 6-foot lengths or bundle heavy fronds yourself",
+          'Mixed loads of green brush, wood fencing, and patio debris hauled together',
+          'Direct backyard, side-gate, and swale pickup with a full rake-and-sweep finish',
+          'Fast post-storm dispatch out of 6051 Southern Blvd #400, West Palm Beach',
         ],
       },
       {
         heading: 'How Our Hurricane Season Storm Debris Response Works',
         paragraphs: [
-          'Between June and November, South Florida wind gusts and tropical systems routinely snap royal palms, uproot ficus hedges, and flatten aluminum or vinyl fencing overnight. Our locally based crews deploy right after roads reopen, arriving in high-capacity 18-cubic-yard dump trucks built to handle bulky, jagged branches safely.',
-          'We bring chainsaws for oversized trunks when needed, heavy-duty pitchforks, tarps to shield driveways, and magnetic nail sweeps if storm-damaged fencing or roofing shingles scattered across your grass. Before we lift a single branch, your crew lead walks the perimeter and confirms one firm, all-inclusive price with zero storm-surge gouging.',
+          "Between June and November, one strong gust can snap royal palms, rip up ficus hedges, and flatten vinyl or aluminum fencing overnight. We're local, so our trucks roll as soon as roads reopen. Our 18-cubic-yard dump beds swallow bulky, jagged branches with ease.",
+          "Our crews come prepared. We pack chainsaws for thick trunks, heavy pitchforks, driveway tarps, and rolling nail magnets when broken fencing or shingles scatter across your grass. Before we lift a branch, your crew lead walks the yard and confirms one firm price. We don't hike rates after storms.",
         ],
       },
       {
         heading: 'Landscaping Renovation Debris Without Blocking Your Driveway',
         paragraphs: [
-          'Tearing out old hedges, rotting landscape timbers, worn pavers, or overgrown bamboo generates far more volume than standard residential cans can hold—and renting a roll-off dumpster can crack brick pavers or violate strict HOA covenants across Jupiter and Lake Worth Beach.',
-          'With SAFE With Safebound™ full-service loading, our truck parks only while we work, typically clearing a half-truck landscaping pile in under an hour. We haul clean vegetative trimmings, bagged topsoil, and hardscape remnants cleanly away, leaving your driveway clear for sod installers or fence contractors the very same afternoon.',
+          "Ripping out old hedges, rotting timbers, worn pavers, or stubborn bamboo fills residential cans in minutes. Renting a steel dumpster isn't much better. Heavy roll-offs crack brick pavers and trigger fast complaints from strict HOA boards in Jupiter and Lake Worth Beach.",
+          "With SAFE With Safebound™ full-service loading, we park only while we're working. Most half-truck landscaping piles disappear in under an hour. We'll clear clean brush, bagged soil, and hardscape scraps fast. Your driveway stays open for sod installers or fence crews that same afternoon.",
         ],
       },
     ],
     ecoNote:
-      'Safebound Junk Removal separates clean palm fronds, untreated branches, and organic yard clippings from storm-damaged fencing, hardware, and plastics before tipping. Clean vegetative loads are delivered directly to Palm Beach County Solid Waste Authority vegetation recovery centers to be ground into landscape mulch and renewable biofuel rather than buried in landfills.',
+      "We don't dump clean green waste into a landfill. Our crew separates untreated palm fronds, branches, and clippings from storm-damaged fencing, nails, and plastics before tipping. Clean yard loads go straight to Palm Beach County SWA vegetation recovery centers, where they're ground into landscape mulch and renewable biofuel.",
     relatedServiceSlugs: [
       'hot-tub-shed-removal',
       'construction-debris-removal',
@@ -113,22 +113,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Do I need to bag leaves or drag branches to the curb first?',
         answer:
-          'No curbside prep is required. Leave branches, palm fronds, and fence panels exactly where they fell in your backyard, side yard, or driveway. Our crew brings tarps, rakes, and wheelbarrows to carry everything out safely and sweeps the work area clean.',
+          "No, don't drag anything to the street. Leave palm fronds, tree limbs, and fence panels right where they fell in your yard. We'll bring tarps, rakes, and wheelbarrows, haul everything out, and sweep up before we leave.",
       },
       {
         question: 'Can you haul contractor-cut tree debris that SWA refused to pick up?',
         answer:
-          'Yes. Palm Beach County curbside trucks routinely skip piles left by private landscapers or tree trimmers. Safebound hauls any volume of contractor-cut limbs, palm trunks, and brush same-day so you clear swales fast and avoid municipal or HOA fines.',
+          "Yes, we do it every week. Palm Beach County curbside trucks skip piles left by private landscapers and tree crews. Call us and we'll clear any pile of contractor-cut limbs, palm trunks, and brush same-day so you dodge HOA fines.",
       },
       {
         question: 'Do you take mixed piles of green waste and broken storm fencing?',
         answer:
-          'Absolutely. Unlike municipal grapples that reject mixed piles, our crew loads downed vegetation alongside shattered wood, PVC, or chain-link fencing and damaged patio items. We sort clean vegetation from construction debris during loading for responsible Palm Beach County disposal.',
+          "We sure do. City grapple trucks reject mixed piles on sight, but we'll load green brush alongside busted wood, PVC, or chain-link fencing and wrecked patio gear. Our crew separates clean vegetation from wood and metal as we load.",
       },
       {
         question: 'How is yard waste and storm debris removal priced?',
         answer:
-          'Pricing is based strictly on how much space your compacted brush and debris occupy inside our 18-cubic-yard dump truck, starting at $179. Dense loads like dirt, sod, or pavers use bed-load weight tiers, and every quote is confirmed upfront on site.',
+          "It's priced strictly by how much room your packed brush takes in our 18-cubic-yard dump truck, starting at $179. Dense loads like dirt, wet sod, or pavers use bed-load weight tiers. You'll always get a firm quote on site first.",
       },
     ],
   },
@@ -149,7 +149,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'commercial property cleanout crew',
     ],
     heroLead:
-      'Keep your business, office tower, or retail lease running on schedule with COI-insured commercial junk removal across Palm Beach County. Safebound clears workstations, racking, and tenant build-out waste with after-hours flexibility.',
+      "Clearing out a commercial lease on a tight deadline? We're COI-insured and ready for office towers, storefronts, and warehouses across Palm Beach County. Our crews haul workstations, racking, and build-out debris, even after business hours.",
     cardSummary:
       'COI-ready office cleanouts, retail fixture tear-outs, and warehouse junk hauling with flexible after-hours scheduling across Palm Beach County.',
     startingPrice: '$249',
@@ -160,7 +160,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'Does Safebound provide Certificates of Insurance for West Palm Beach office buildings?',
     quickAnswer:
-      'Yes. Safebound Junk Removal issues custom Certificates of Insurance (COI) naming your building owner and property management group as additional insured for Class-A towers along Flagler Drive, PGA Boulevard, and Boca Raton. Starting at $249, our uniformed crew handles office furniture, retail fixtures, and warehouse hauls during daytime or after-hours freight elevator windows.',
+      "Yes. We'll send custom Certificates of Insurance (COI) naming your landlord and management company as additional insured. That covers Class-A towers on Flagler Drive, PGA Boulevard, and in Boca Raton. Commercial hauls start at $249, and our uniformed crew clears desks, fixtures, and warehouse stock during daytime or after-hours freight elevator windows.",
     itemsAccepted: [
       'Executive desks and cubicle partitions',
       'Ergonomic office and task chairs',
@@ -200,33 +200,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'COI Compliance for Flagler Drive & Boca Raton Commercial Towers',
         paragraphs: [
-          'Property managers along West Palm Beach’s Flagler Drive, Clematis Street, Palm Beach Gardens’ PGA Boulevard, and Boca Raton corporate parks enforce strict vendor rules before unlocking a freight elevator. Uninsured day haulers get turned away at the loading dock, delaying lease handovers and triggering holdover rent penalties.',
-          'Safebound Junk Removal streamlines commercial onboarding from our Southern Boulevard dispatch center. We supply current W-9 forms and tailored Certificates of Insurance quickly, coordinate loading dock clearances, and pad corridors, elevator jambs, and lobby marble so your building passes management inspection without a single scuff.',
+          "Property managers on Flagler Drive, Clematis Street, PGA Boulevard, and in Boca Raton office parks don't bend on vendor rules. Show up uninsured, and security turns your hauler away at the loading dock. That blown slot stalls your lease handover and sticks you with holdover rent.",
+          "We handle vendor paperwork fast out of our Southern Boulevard office. We'll email our current W-9 and your custom Certificate of Insurance right away. Then we coordinate dock clearance and pad corridors, elevator doors, and lobby marble so you won't fail management inspection over a scuffed wall.",
         ],
         bullets: [
           'Fast Certificates of Insurance (COI) listing landlord and management as additional insured',
-          'Evening and weekend haul windows that avoid disrupting active staff or customers',
+          "Evening and weekend haul windows that don't disrupt staff or walk-in clients",
           'Masonite floor protection, padded dollies, and uniformed background-checked crews',
-          'Consolidated B2B invoicing and recurring account billing for multi-site facilities',
+          'Consolidated B2B invoicing and recurring billing for multi-site facilities',
         ],
       },
       {
         heading: 'Office Decommissioning, Retail Fixtures & Warehouse Clearing',
         paragraphs: [
-          'Relocating headquarters, closing a retail storefront near Worth Avenue or Mizner Park, or freeing up pallet bays in a Riviera Beach distribution center requires speed, organization, and heavy-duty muscle. Our uniformed crews disassemble modular cubicles, break down bolted shelving, clear old point-of-sale displays, and haul back-room inventory straight into 18-cubic-yard dump trucks.',
-          'Because one Safebound truck holds roughly six to seven standard pickup loads, we finish multi-room commercial suites in fewer trips and at lower total cost than national franchise haulers. Every job ends with broom-swept floors, wiped elevator tracks, and cleared loading bays ready for landlord walk-throughs, flooring installers, or incoming tenants.',
+          "Moving an office, closing a shop near Worth Avenue or Mizner Park, or opening pallet bays in Riviera Beach takes real muscle. You don't want a tiny pickup crew making ten slow runs. Our uniformed team unbolts modular cubicles, breaks down bolted steel shelving, clears display walls, and loads straight into 18-cubic-yard dump trucks.",
+          "One truck holds six to seven standard pickup loads, so we finish big suites faster and usually beat national franchise quotes. We won't leave a mess behind either. Before pulling out, we'll sweep the floors, wipe elevator tracks, and clear the loading bay. Your space is ready for the landlord walk-through or flooring crew.",
         ],
       },
       {
         heading: 'Fast Commercial Turnarounds Across Every Palm Beach Corridor',
         paragraphs: [
-          'Whether you manage a medical plaza in Boynton Beach, a hospitality renovation in Delray Beach, a retail strip in Lake Worth Beach, or a law firm downsizing in Downtown West Palm Beach, downtime costs money. We schedule guaranteed two-hour arrival windows seven days a week from 7:00 AM to 8:00 PM, plus pre-arranged overnight commercial windows.',
-          'Just show our project lead what stays and what goes—or walk us through via live video call for rapid multi-truck estimates. You receive a clear written quote before loading starts, timestamped completion photos for corporate headquarters, and reliable SAFE With Safebound™ accountability from dock to disposal.',
+          "Medical plazas in Boynton Beach, hotel remodels in Delray Beach, strip centers in Lake Worth Beach, and downtown law firms share one problem. Every idle day burns rent. We're on the road seven days a week from 7:00 AM to 8:00 PM, with two-hour arrival windows and pre-booked overnight slots.",
+          "Point out what stays and what goes. Short on time? Walk us through on a quick video call for a multi-truck quote. You'll get a clear written price before we touch a chair, plus timestamped finish photos for HQ under our SAFE With Safebound™ guarantee.",
         ],
       },
     ],
     ecoNote:
-      'Safebound Junk Removal prioritizes commercial asset diversion across Palm Beach County. Reusable desks, ergonomic chairs, and shelving are routed to Habitat for Humanity ReStore and local school or nonprofit partners, while steel filing cabinets, aluminum retail displays, and warehouse pallets are recycled through certified Palm Beach County metal and fiber facilities.',
+      "We don't send reusable office gear straight to a Palm Beach County landfill. Clean desks, task chairs, and shelving go to Habitat for Humanity ReStore or local schools and nonprofits. Scrap steel file cabinets, aluminum displays, and wood pallets go to certified county metal and fiber recyclers.",
     relatedServiceSlugs: [
       'electronics-ewaste-removal',
       'construction-debris-removal',
@@ -244,22 +244,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Can your crew work after business hours or on weekends?',
         answer:
-          'Yes. Safebound operates seven days a week and routinely schedules evening, early-morning, and weekend commercial cleanouts. Working outside peak hours keeps your clients, tenants, and lobby traffic undisturbed while ensuring full compliance with high-rise freight elevator rules.',
+          "Yes. We work seven days a week and run evening, early-morning, and weekend commercial cleanouts all the time. Off-hours hauling keeps your staff and clients undisturbed, and it's usually required for high-rise freight elevators anyway.",
       },
       {
         question: 'How fast can you send a Certificate of Insurance to our building manager?',
         answer:
-          'We typically deliver customized Certificates of Insurance within one business day—and often within a few hours—once you share the certificate holder name and address. Our coverage satisfies Class-A office, retail plaza, and HOA commercial standards countywide.',
+          "We'll usually send your custom Certificate of Insurance within one business day, and often inside a few hours. Just email the certificate holder name and building address. Our coverage meets Class-A tower, retail plaza, and HOA rules countywide.",
       },
       {
         question: 'Do you disassemble cubicles, conference tables, and steel shelving?',
         answer:
-          'Yes. Our commercial crews arrive equipped with impact drivers, hex sets, and pry tools to dismantle cubicle panels, modular workstations, heavy conference tables, and bolted warehouse racks cleanly without damaging drywall, carpeting, glass partitions, or shared office hallways.',
+          "We sure do. Our commercial trucks carry impact drivers, hex sets, and pry tools on every run. We'll dismantle cubicle walls, modular desks, conference tables, and bolted warehouse racks cleanly so your drywall, glass, and carpet stay untouched.",
       },
       {
         question: 'Do you offer recurring accounts or net invoicing for property managers?',
         answer:
-          'We gladly set up recurring B2B service accounts, completed W-9 vendor profiles, and consolidated monthly invoicing for Palm Beach County commercial landlords, facility directors, HOA boards, and general contractors managing multiple office suites, retail turnovers, or ongoing warehouse cleanouts.',
+          "Yes, we've got plenty of commercial landlords, facility directors, HOA boards, and GCs on recurring accounts. It's easy to set up. We'll complete your W-9 vendor profile and send consolidated monthly invoices for ongoing turnovers or warehouse hauls.",
       },
     ],
   },
@@ -280,7 +280,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'old storage shed tear down service',
     ],
     heroLead:
-      'Clear rotting backyard sheds and non-working hot tubs safely without lifting a saw. Safebound’s insured crews dismantle, cut down, and haul away spas, gazebos, and storage sheds across Palm Beach County.',
+      "Got a rotting backyard shed or a dead hot tub eating up patio space? Don't fight it with a crowbar in Florida heat. Our insured crews cut down, dismantle, and haul away spas, gazebos, and sheds across Palm Beach County.",
     cardSummary:
       'Licensed light demolition and complete haul-away of acrylic hot tubs, Jacuzzis, wood or metal backyard sheds, and worn spa covers.',
     startingPrice: '$389',
@@ -291,7 +291,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'How much does hot tub or backyard shed removal cost in West Palm Beach?',
     quickAnswer:
-      'Professional hot tub and backyard shed removal in West Palm Beach starts at $389 for compact resin sheds or 2-person spas and typically ranges from $449 to $799 for full-size 6-to-8-person Jacuzzis or framed wood storage sheds. Safebound’s price includes complete on-site dismantling, narrow-gate carry-out, nail-magnet sweeping, and Palm Beach County disposal.',
+      "Hot tub and shed removal in West Palm Beach starts at $389 for small resin sheds or 2-person spas. Full-size 6-to-8-person Jacuzzis and framed wood sheds usually run $449 to $799. That upfront price covers full tear-down, narrow-gate carry-out, a nail-magnet sweep, and Palm Beach County disposal.",
     itemsAccepted: [
       'Acrylic and fiberglass hot tubs',
       '6-to-8-person backyard Jacuzzis',
@@ -331,33 +331,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'Safe Licensed Dismantling for Backyard Hot Tubs & Spas',
         paragraphs: [
-          'An empty six-person fiberglass hot tub weighs 600 to 900 pounds—far too bulky to squeeze past South Florida pool screens, AC condensers, or narrow zero-lot-line gates in Boynton Beach, Delray Beach, and Wellington. Trying to drag one intact risks cracking travertine pavers, tearing lanai screening, or causing serious back injuries.',
-          'Safebound Junk Removal performs methodical on-site dismantling using reciprocating saws, pry bars, and heavy-duty protective tarps. We strip skirting, extract copper motors and stainless heaters, slice the acrylic shell into manageable sections, and carry every piece cleanly to our 18-cubic-yard dump truck.',
+          "An empty six-person fiberglass hot tub weighs 600 to 900 pounds. It won't squeeze past pool screens, AC units, or narrow zero-lot-line gates in Boynton Beach, Delray Beach, and Wellington. Dragging it out whole cracks travertine pavers, rips lanai mesh, and wrecks your back.",
+          "We cut spas down right where they sit using reciprocating saws, pry bars, and heavy tarps. First we pull the skirting, copper pump motors, and stainless heaters. Then we'll slice the acrylic shell into carry-sized pieces and walk everything straight to our 18-cubic-yard dump truck.",
         ],
         bullets: [
-          'Confirm 220V electrical disconnect and complete water drainage before crew arrival',
-          'Careful sectioning inside screened pool enclosures without tearing mesh or gutters',
-          'Protective plywood pathways across delicate travertine, pavers, and St. Augustine turf',
-          'Final rolling magnetic sweep to pick up every loose staple, nail, and screw',
+          'Confirm 220V electrical disconnect and full water drain before we roll up',
+          'Clean sectioning inside screened pool patios without tearing mesh or gutters',
+          'Plywood runners laid over delicate travertine, pavers, and St. Augustine grass',
+          'Rolling magnetic sweep across the yard for every loose staple, nail, and screw',
         ],
       },
       {
         heading: 'Complete Wood, Metal & Resin Shed Tear-Downs',
         paragraphs: [
-          'Florida’s coastal humidity, salt air, and termites turn backyard storage sheds into sagging eyesores—and dangerous windborne hazards during hurricane season. Whether you have a rusted aluminum utility shed in Lake Worth Beach or a shingled timber shed in Jupiter or Palm Beach Gardens, our crew tears it down from roof to floor.',
-          'Got an old shed still packed with rusty tools, paint-free lumber, flowerpots, and broken mowers? We clear the interior contents first, break down the walls, roof panels, and treated floor joists, and leave your concrete pad or gravel base clean and level for a fresh patio or replacement unit.',
+          "Salt air, humidity, and termites chew through Florida sheds fast. Soon a sagging wood or rusted metal shed turns into a wind hazard every hurricane season. We've torn down utility sheds in Lake Worth Beach and big shingled sheds in Jupiter and Palm Beach Gardens. We take them right down to the slab.",
+          "Still got rusty tools, paint-free lumber, clay pots, and broken mowers inside? Don't empty it yourself. First we'll haul out the stored junk, then tear down the roof, walls, and treated floor joists. When we're done, your concrete pad or gravel base is swept clean for a new patio or shed.",
         ],
       },
       {
         heading: 'What to Prepare Before Your Hot Tub or Shed Crew Arrives',
         paragraphs: [
-          'For safety and Florida electrical code compliance, hardwired 220V hot tubs and sheds with active subpanels must be disconnected by a licensed electrician before our team starts cutting. Plug-and-play 110V spas simply need to be unplugged and drained via a garden hose or submersible pump ahead of time.',
-          'Once power and water are off, you do not need to remove a single screw or clear a wide truck path through your lawn. Our SAFE With Safebound™ technicians handle 100% of the demolition, heavy hauling, and debris sorting—backed by upfront volume-plus-labor pricing confirmed before the first cut.',
+          "Safety and Florida electrical code come first. If your 220V hot tub or shed is hardwired to a breaker, have a licensed electrician disconnect and cap the line before we start cutting. Got a 110V plug-and-play spa? Just unplug it and drain it ahead of time with a hose or sump pump.",
+          "Once power and water are off, you're set. You don't have to pull a single screw or clear a truck path across your lawn. Our SAFE With Safebound™ crew handles all the demo, carry-out, and sorting. You'll approve one firm volume-plus-labor quote before the first cut.",
         ],
       },
     ],
     ecoNote:
-      'During every hot tub and shed demolition, Safebound strips out recyclable materials before hauling to Palm Beach County disposal stations. Copper pump motors, stainless heater tubes, steel fasteners, and corrugated aluminum shed panels go to local scrap metal recyclers, diverting heavy metals from landfills while clean wood is separated where accepted.',
+      "We don't send salvageable metal to the dump. During hot tub and shed tear-downs, our crew pulls copper pump motors, stainless heater tubes, steel fasteners, and aluminum panels. Those metals go to local Palm Beach County scrap recyclers, and clean wood gets separated wherever county stations accept it.",
     relatedServiceSlugs: [
       'yard-waste-storm-debris',
       'construction-debris-removal',
@@ -375,22 +375,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Do I need an electrician to disconnect my hot tub before removal?',
         answer:
-          'Yes, if your hot tub is hardwired to a 220V breaker or GFCI subpanel, a licensed electrician must safely disconnect and cap the line before we begin cutting. Standard 110V plug-in spas only need to be unplugged and fully drained prior to arrival.',
+          "Yes, if it's hardwired to a 220V breaker or GFCI subpanel, a licensed electrician must disconnect and cap that line before we cut. If it's a standard 110V plug-in spa, just unplug it and drain the water completely before we arrive.",
       },
       {
         question: 'Can you remove a hot tub from inside a screened-in Florida lanai?',
         answer:
-          'Yes. Most Palm Beach County hot tubs sit inside screened patios with narrow doorways. Because we dismantle and section the acrylic shell right on the deck using drop cloths, we carry pieces out through standard doors without removing screen panels.',
+          "Yes, we do it all the time. Most Palm Beach County hot tubs sit inside screened patios with tight doorways. We lay drop cloths, section the acrylic shell right on the deck, and carry pieces out your regular door. You won't have to pull screen panels.",
       },
       {
         question: 'Will you also haul away the junk currently stored inside my old shed?',
         answer:
-          'Absolutely. You never need to empty your shed beforehand. Our crew sorts and loads stored yard tools, rusted shelving, bicycles, holiday bins, and backyard clutter right alongside the demolished shed panels, rolling everything into one transparent volume-based quote.',
+          "Of course. Don't spend your weekend emptying a hot, dusty shed. We'll load old yard tools, rusted shelves, bikes, and bins right alongside the torn-down shed panels. That way everything goes on one clear upfront quote.",
       },
       {
         question: 'Do you leave nails, fiberglass dust, or splinters in my yard?',
         answer:
-          'Never. We work over heavy tarps to catch fiberglass dust and wood splinters during sectioning, broom-sweep concrete or paver pads thoroughly, and run a commercial rolling magnet across surrounding grass so pets and bare feet stay completely safe.',
+          "Never. We spread heavy tarps under the tub or shed so fiberglass dust and splinters don't hit your yard. After loading, we broom-sweep concrete or pavers and run a rolling magnet over the grass so kids and dogs stay safe.",
       },
     ],
   },
@@ -401,7 +401,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     category: 'Commercial & Eco',
     metaTitle: 'Electronics & E-Waste Removal in West Palm Beach, FL',
     metaDescription:
-      'Eco-compliant electronics & e-waste removal in West Palm Beach & Palm Beach County. TVs, computers, servers & printers recycled via SWA. Call (561) 510-7191.',
+      'Safe electronics & e-waste pickup in West Palm Beach & Palm Beach County. Old TVs, PCs, servers & copiers recycled via SWA & R2 hubs. Call (561) 510-7191.',
     primaryKeyword: 'electronics and e-waste removal West Palm Beach',
     secondaryKeywords: [
       'TV disposal West Palm Beach',
@@ -411,7 +411,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'old printer and copier hauling',
     ],
     heroLead:
-      'Dispose of old flat-screen TVs, desktop computers, copiers, and office server racks responsibly without hauling heavy electronics yourself. Safebound routes residential and commercial e-waste through Palm Beach County SWA and certified recyclers.',
+      "Don't cram a dead 75-inch TV or a stack of office PCs into your trunk. We'll haul flat-screens, desktop towers, floor copiers, and server racks across Palm Beach County and drop them at SWA and certified recyclers.",
     cardSummary:
       'Responsible pickup and recycling of televisions, monitors, computers, enterprise copiers, servers, and office IT gear across Palm Beach County.',
     startingPrice: '$109',
@@ -422,7 +422,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'Where does Safebound recycle old TVs and electronics in Palm Beach County?',
     quickAnswer:
-      'Safebound Junk Removal picks up TVs, computers, printers, and IT gear directly from your home or office starting at $109 and delivers residential electronics to Palm Beach County Solid Waste Authority (SWA) Home Chemical & Recycling Centers, while routing bulk commercial IT assets to EPA R2-certified electronics recyclers—keeping lead, mercury, and lithium batteries out of landfills.',
+      "We'll pick up TVs, computers, copiers, and office IT gear right from your home or suite starting at $109. Residential electronics go to Palm Beach County SWA Home Chemical & Recycling Centers. Bulk commercial IT loads go to EPA R2-certified recyclers so lead, mercury, and lithium batteries stay out of landfills.",
     itemsAccepted: [
       'LED, OLED, and plasma flat-screen TVs',
       'Legacy CRT and projection televisions',
@@ -462,33 +462,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'Palm Beach County SWA E-Waste Rules & Why Curbside Fails',
         paragraphs: [
-          'Electronics contain hazardous heavy metals—including lead solder, leaded CRT glass, mercury backlights, cadmium, and fire-prone lithium-ion batteries—that should never be tossed into regular West Palm Beach garbage carts or commercial dumpsters. Placing electronics at the curb violates responsible Palm Beach County disposal standards and risks toxic leachate.',
-          'While Palm Beach County operates SWA Home Chemical & Recycling Centers along Jog Road, Lantana, Jupiter, Royal Palm Beach, and Delray Beach, hauling a 150-pound commercial copier or 85-inch television in a personal SUV is awkward and risky. Safebound collects directly from your living room, upstairs office, or server closet and handles every mile of compliant transport.',
+          "Old electronics don't belong in a West Palm Beach trash cart or a commercial dumpster. They're loaded with lead solder, leaded CRT glass, mercury backlights, cadmium, and lithium-ion batteries. That's a real fire risk in compactor trucks, and curbside dumping leaks toxins into local soil.",
+          "Palm Beach County runs SWA Home Chemical & Recycling Centers on Jog Road, plus Lantana, Jupiter, Royal Palm Beach, and Delray Beach. Still, hauling a 150-pound copier or an 85-inch screen in your SUV isn't easy. You don't have to lift it. We'll carry everything out of your home, office, or server closet and handle the drop-off.",
         ],
         bullets: [
-          'Residential loads routed to Palm Beach County SWA Home Chemical & Recycling Centers',
-          'Commercial bulk IT hardware processed via EPA R2 and e-Stewards certified recyclers',
-          'Safe two-person carries for heavy floor copiers, server cabinets, and oversized TVs',
-          'Strict separation of UPS lead-acid and lithium battery backups from standard metal scrap',
+          'Residential loads dropped at Palm Beach County SWA Home Chemical & Recycling Centers',
+          'Commercial bulk IT hardware routed to EPA R2 and e-Stewards certified recyclers',
+          'Safe two-person carries for heavy floor copiers, server cabinets, and big-screen TVs',
+          'Strict separation of UPS lead-acid and lithium battery backups from regular scrap metal',
         ],
       },
       {
         heading: 'Office IT Refreshes, Medical Suites & Commercial Copier Removal',
         paragraphs: [
-          'Upgrading workstations across a Boca Raton corporate suite, clearing legacy telecom gear in Palm Beach Gardens, or removing a leased multi-function copier in Downtown West Palm Beach often piles up dozens of monitors, tangled cabling, and bulky peripherals overnight.',
-          'Our commercial crew brings rolling e-waste bins, stairwell hand trucks, and building-compliant COIs so your IT director never loses staff hours breaking down server racks. We work cleanly alongside your active team or during after-hours windows, removing obsolete hardware in a single streamlined sweep.',
+          "Upgrading workstations in Boca Raton or clearing old phone gear in Palm Beach Gardens creates a pile fast. Same goes for retiring a leased copier in Downtown West Palm Beach. Overnight, your storage closet is jammed with monitors, dead UPS bricks, and tangled cords.",
+          "Don't pull your IT staff off real work to haul steel server racks. We bring rolling e-waste bins, stairwell hand trucks, and building COIs. We'll work quietly beside your team during business hours, or we'll roll in after hours and clear the room in one quick sweep.",
         ],
       },
       {
         heading: 'Protecting Sensitive Data Before Your Electronics Are Hauled',
         paragraphs: [
-          'Before our uniformed team picks up retired laptops, desktop towers, or smart office copiers, we always recommend backing up essential files and performing a factory reset—or physically pulling hard drives and solid-state drives for your own records or certified shredding.',
-          'For Palm Beach County law firms, medical offices, and corporate managers with compliance mandates, Safebound provides itemized pickup receipts documenting hardware categories and dates. With SAFE With Safebound™, your outdated technology exits cleanly, discreetly, and in full harmony with local environmental rules.',
+          "Before we load retired laptops, desktop towers, or smart office copiers, back up your files and run a factory reset. Want extra security? Pull the hard drives and solid-state drives yourself for your records or a certified shredder before we arrive.",
+          "We also help Palm Beach County law firms, medical offices, and corporate managers with compliance paperwork. Just ask and we'll write an itemized pickup receipt listing hardware types and dates. With SAFE With Safebound™, your old gear leaves cleanly, quietly, and by the book.",
         ],
       },
     ],
     ecoNote:
-      'Every residential electronics load collected by Safebound is sorted and transported to Palm Beach County Solid Waste Authority (SWA) Home Chemical & Recycling Centers, while commercial IT batches go to EPA R2-certified electronics processors. Circuit boards, gold-plated connectors, aluminum chassis, copper wiring, and glass are safely recovered rather than dumped.',
+      "Every residential e-waste load we haul goes straight to Palm Beach County SWA Home Chemical & Recycling Centers. Bulk commercial IT batches go to EPA R2-certified recyclers. That's how circuit boards, gold connectors, aluminum frames, copper wiring, and screen glass get recovered instead of dumped in a landfill.",
     relatedServiceSlugs: [
       'commercial-junk-removal',
       'appliance-removal',
@@ -506,22 +506,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Can you unmount and haul away an old wall-mounted flat-screen TV?',
         answer:
-          'We gladly haul flat-screen TVs of any size, including cracked or non-working 75-inch and 85-inch screens. For liability reasons, we ask that wall-mounted televisions be unhooked from structural brackets before arrival, though our crew lifts them safely from stands or floors.',
+          "We'll haul flat-screens of any size, including cracked or dead 75-inch and 85-inch TVs. For liability reasons, we can't pull wall mounts off drywall studs ourselves. Just unhook the screen from its bracket first, and we'll take it from the floor or stand.",
       },
       {
         question: 'Do you take heavy commercial office copiers and server racks down stairs?',
         answer:
-          'Yes. Our two- and three-person crews arrive equipped with commercial appliance dollies, heavy-duty stair climbers, and padded furniture blankets to wheel 300-pound floor copiers, wide-format plotters, and steel server cabinets safely through elevators or stairwells without scuffing walls.',
+          "Yes, we haul heavy machines down stairs every week. Our two- and three-person crews bring appliance dollies, stair climbers, and padded blankets. We'll wheel 300-pound copiers, wide plotters, and steel server cabinets through elevators or stairwells without scuffing walls.",
       },
       {
         question: 'Should I wipe or remove hard drives before Safebound picks up computers?',
         answer:
-          'Yes, we strongly recommend backing up data, signing out of cloud accounts, and factory-resetting or physically removing hard drives prior to pickup. If you need a certified NIST data-destruction vendor first, we can coordinate pickup right afterward.',
+          "Yes. Always back up files, sign out of cloud accounts, and factory-reset or pull hard drives before pickup. Need a certified NIST data-destruction vendor first? Book them ahead of us, and we'll haul the empty shells right after.",
       },
       {
         question: 'Is there an extra fee for CRT televisions or computer monitors?',
         answer:
-          'No hidden surcharges surprise you at the curb. Any required SWA or certified e-waste handling costs for older tube TVs, monitors, or UPS battery units are built directly into your firm, all-inclusive upfront quote before we load.',
+          "No. You won't get hit with a surprise fee at the curb. Any SWA or certified e-waste handling cost for tube TVs, monitors, or UPS batteries is already in your upfront quote. You'll see the exact total before we load a cord.",
       },
     ],
   },
@@ -542,7 +542,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'REO property preservation hauling',
     ],
     heroLead:
-      'Turn abandoned rentals, foreclosed homes, and delinquent storage units back into rent-ready assets in 24 to 48 hours. Safebound delivers broom-swept property cleanouts across West Palm Beach and Palm Beach County.',
+      "Vacant rentals and trashed foreclosures bleed cash every single day. We'll clear abandoned units, bank-owned homes, and packed storage lockers in 24 to 48 hours across Palm Beach County, then sweep every floor clean.",
     cardSummary:
       'Rapid 24–48 hour eviction trash-outs, REO foreclosure clear-outs, rental turnovers, and storage unit cleanouts with photo proof for owners.',
     startingPrice: '$249',
@@ -553,7 +553,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'How fast can Safebound complete an eviction or foreclosure cleanout in West Palm Beach?',
     quickAnswer:
-      'Safebound Junk Removal completes most Palm Beach County eviction, foreclosure, rental turnover, and storage unit cleanouts within 24 to 48 hours of booking—often same-day for single-truck units. Starting at $249, our insured crew clears furniture, trash, and appliances from every room, sweeps floors clean, and texts timestamped completion photos to landlords or asset managers.',
+      "We'll finish most Palm Beach County eviction, foreclosure, rental turnover, and storage unit cleanouts in 24 to 48 hours. Single-truck units often go same-day. Jobs start at $249. Our insured crew empties every room, sweeps the floors clean, and texts timestamped finish photos straight to landlords or asset managers.",
     itemsAccepted: [
       'Abandoned tenant furniture and mattresses',
       'Bagged household trash and loose clutter',
@@ -564,7 +564,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'Patio furniture, grills, and lawn gear',
       'Garage shelving, tires, and paint-free debris',
       'Electronics, TVs, and broken fitness gear',
-      'Abandoned bicycles and kids’ gear',
+      "Abandoned bicycles and kids' gear",
       'Boxes, paperwork, and packing debris',
     ],
     pricingTable: [
@@ -593,33 +593,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'Fast Landlord, HOA & Sheriff Writ-of-Possession Turnovers',
         paragraphs: [
-          'Every empty day on a rental unit in West Palm Beach, Lake Worth Beach, or Boynton Beach drains cash flow—and leaving abandoned tenant mattresses or bagged trash on the swale triggers steep HOA fines within 48 hours. Landlords need a crew that shows up right on schedule, never cancels, and clears every closet, cabinet, and patio in one sweep.',
-          'Our dispatch team routinely schedules eviction cleanouts right after Palm Beach County Sheriff’s Office writ-of-possession handoffs and works smoothly under HOA gate and elevator rules. Whether a tenant left behind two sofas or an entire three-bedroom house of clutter, we clear it cleanly so painters and cleaners can start the next morning.',
+          "Every vacant day on a rental in West Palm Beach, Lake Worth Beach, or Boynton Beach drains your wallet. Dump a tenant's mattresses or trash bags on the swale, and most HOAs fine you inside 48 hours. You need a crew that won't flake and clears every closet, cabinet, and patio in one trip.",
+          "We book eviction cleanouts right after Palm Beach County Sheriff's Office writ-of-possession handoffs all the time. We know local HOA gate and elevator rules cold. Maybe a tenant left two busted sofas, or maybe they left a whole three-bedroom house full of junk. Either way, we'll clear it fast so painters can start tomorrow.",
         ],
         bullets: [
-          'Lockbox entry and contactless remote approvals for out-of-state landlords and REO reps',
-          'Timestamped before-and-after photo verification texted upon broom-swept completion',
-          'All kitchen cabinets, bathroom vanities, closets, lanais, and garages emptied completely',
-          'Multi-truck 18-cubic-yard capacity for oversized bank-owned homes and estates',
+          'Lockbox entry and remote approvals for out-of-state landlords and REO managers',
+          'Timestamped before-and-after photos texted right when the final sweep wraps',
+          'Kitchen cabinets, vanities, closets, lanais, and garages emptied completely',
+          'Multi-truck 18-cubic-yard capacity for big bank-owned homes and estates',
         ],
       },
       {
         heading: 'Foreclosure Trash-Outs & Real Estate Closing Deadlines',
         paragraphs: [
-          'Real estate agents, REO asset managers, investors, and probate attorneys across Delray Beach, Royal Palm Beach, and Palm Beach Gardens often inherit properties stuffed with decades of neglected furnishings right before MLS listing photography or buyer final walk-through inspections.',
-          'Safebound Junk Removal eliminates closing-table stress with transparent volume pricing and dependable 24-to-48-hour scheduling. We remove non-built-in appliances, old window treatments, rusted patio sets, and packed garage clutter while protecting freshly painted walls, tile baseboards, and wood flooring so the home shows cleanly at full market value.',
+          "Realtors, REO managers, investors, and probate attorneys across Delray Beach, Royal Palm Beach, and Palm Beach Gardens hit the same wall. A listing photographer or buyer walk-through is two days away, and the house is still packed with twenty years of clutter.",
+          "We'll take that closing-week panic off your plate with honest volume pricing and 24-to-48-hour dispatch. We haul out loose appliances, old blinds, rusted patio sets, and packed garages. We're careful around fresh paint, tile baseboards, and wood floors too, so it's ready to show at full value.",
         ],
       },
       {
         heading: 'Storage Unit Cleanouts Along Southern Blvd & Military Trail',
         paragraphs: [
-          'Stopped paying monthly rent on a packed storage locker along Southern Boulevard, Okeechobee Boulevard, Congress Avenue, or Military Trail—or won a storage auction and need the unsellable remainder gone before the 48-hour facility deadline? Our crews clear 5×5 through 10×30 units in a single swift appointment.',
-          'We meet you at the facility gate, sort aside any keepsakes, tools, or resale items you want to keep, load everything else straight into our truck, and sweep the concrete bay spotless so you immediately recover your cleaning deposit and stop recurring rental billing.',
+          "Still paying monthly rent on a packed storage unit along Southern Boulevard, Okeechobee Boulevard, Congress Avenue, or Military Trail? Or maybe you won a storage auction and can't miss that 48-hour facility deadline. We clear 5×5 through 10×30 lockers in one fast visit.",
+          "We'll meet you right at the gate and set aside any keepsakes, tools, or resale finds you want. Then we load the rest into our truck and sweep the concrete bay spotless. You'll get your deposit back and cancel that monthly bill the same day.",
         ],
       },
     ],
     ecoNote:
-      'Even on rapid eviction and foreclosure turnarounds, Safebound sorts salvageable furniture, clean linens, kitchenware, and working appliances for local Palm Beach County nonprofits like Habitat ReStore and Goodwill. Recyclable metals, cardboard, and electronics are diverted through SWA channels, helping landlords reduce landfill waste with donation receipts available.',
+      "Even on tight eviction and foreclosure deadlines, we don't send everything straight to the dump. Our crew pulls usable furniture, clean linens, kitchenware, and working appliances for Palm Beach County Habitat ReStore and Goodwill locations. Scrap metal, cardboard, and electronics go through SWA recycling, with donation receipts ready on request.",
     relatedServiceSlugs: [
       'estate-cleanouts',
       'hoarding-cleanouts',
@@ -637,22 +637,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Can you clean out a property if I am an out-of-state landlord or investor?',
         answer:
-          'Yes. Remote owners frequently grant us lockbox, smart-lock, or property-manager access. We walk the unit via live video or photos to confirm your firm upfront quote, complete the entire broom-swept cleanout, and text timestamped after-photos before collecting remote payment.',
+          "Yes, we work with remote owners every week. Give us a lockbox code, smart-lock PIN, or manager contact. We'll walk the unit on live video to lock in your upfront quote. Once it's swept clean, we'll text after-photos before you pay.",
       },
       {
         question: 'Do you clear kitchen cabinets, closets, garages, and outdoor patios too?',
         answer:
-          'Yes. Our turnkey property cleanouts cover every interior and exterior zone you designate—emptying full refrigerators, pantry shelves, bathroom drawers, attics, carports, garages, and screened lanais—then finishing with a thorough broom sweep so painters and cleaners can enter right away.',
+          "We sure do. If you point to it, we'll empty it. That covers full fridges, pantry shelves, bathroom drawers, attics, carports, garages, and screened lanais. Then we sweep every room clean so your painters and cleaners don't lose a minute.",
       },
       {
         question: 'How much notice do you need for a storage unit auction deadline?',
         answer:
-          'Call (561) 510-7191 as early as possible and we can usually dispatch same-day or next-morning. Because our headquarters sits right off Southern Boulevard, we reach most Palm Beach County self-storage facilities within 15 to 30 minutes.',
+          "Call (561) 510-7191 as early as you can, and we'll usually get a truck there same-day or first thing next morning. Since our shop sits right off Southern Boulevard, we're 15 to 30 minutes from most Palm Beach County storage facilities.",
       },
       {
         question: 'What if a foreclosure home takes more than one full truckload?',
         answer:
-          'Our 18-cubic-yard dump trucks hold roughly 20% more than typical franchise trucks, minimizing trips. For heavily filled multi-bedroom foreclosures, we can assign multiple trucks or back-to-back runs in one day with discounted multi-load volume rates confirmed upfront.',
+          "Our 18-cubic-yard dump trucks hold roughly 20% more than franchise trucks, so we make fewer trips. If a foreclosure needs extra capacity, we'll send two trucks or run back-to-back loads the same day. You'll get discounted multi-load rates agreed upfront.",
       },
     ],
   },
@@ -663,7 +663,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     category: 'Cleanouts',
     metaTitle: 'Discreet Hoarding Cleanouts West Palm Beach | Safe Crew',
     metaDescription:
-      'Compassionate, discreet hoarding cleanouts in West Palm Beach & Palm Beach County. Unmarked-truck option, careful sorting & fair pricing. Call (561) 510-7191.',
+      'Discreet, judgment-free hoarding cleanouts in West Palm Beach & Palm Beach County. Unmarked-truck option, patient sorting & fair rates. Call (561) 510-7191.',
     primaryKeyword: 'hoarding cleanouts West Palm Beach',
     secondaryKeywords: [
       'discreet hoarding cleanup Palm Beach County',
@@ -673,9 +673,9 @@ export const SERVICES_PART_2: ServiceItem[] = [
       'judgment free home cleanout crew',
     ],
     heroLead:
-      'Restore safety, dignity, and livable space at your family’s pace with compassionate, judgment-free hoarding cleanouts across West Palm Beach and Palm Beach County. Discreet unmarked-option crews and careful keepsake sorting come standard.',
+      "Making the call about heavy clutter isn't easy. Our Palm Beach County crews show up with real patience, zero judgment, and an unmarked-truck option. You'll clear the house at a pace that feels right.",
     cardSummary:
-      'Compassionate, judgment-free hoarding and extreme clutter cleanouts with discreet unmarked-truck options and careful keepsake sorting.',
+      'Patient, judgment-free hoarding and heavy clutter cleanouts with discreet unmarked-truck options and careful keepsake sorting.',
     startingPrice: '$399',
     turnaroundBadge: 'Discreet & Compassionate',
     image: '/images/services/hoarding-cleanouts.webp',
@@ -684,7 +684,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
     quickAnswerQuestion:
       'How does Safebound handle hoarding cleanouts discreetly in West Palm Beach?',
     quickAnswer:
-      'Safebound Junk Removal provides compassionate, zero-judgment hoarding cleanouts across West Palm Beach and Palm Beach County starting at $399. We offer discreet unmarked-truck options upon request for HOA privacy, follow a patient room-by-room sorting process to protect family heirlooms and legal documents, and work in single-day or phased multi-day schedules tailored to your comfort.',
+      "We run respectful, zero-judgment hoarding cleanouts across West Palm Beach and Palm Beach County starting at $399. Ask for an unmarked truck if you want extra HOA privacy. We'll sort room by room to protect family photos and vital papers, and we'll pace the job over one day or calm multi-day sessions.",
     itemsAccepted: [
       'Stacked newspapers, magazines, and mail',
       'Overflowing boxes and plastic totes',
@@ -716,7 +716,7 @@ export const SERVICES_PART_2: ServiceItem[] = [
       },
       {
         loadTier: 'Whole-Home Multi-Day Plan (2+ Trucks)',
-        typicalItems: 'Comprehensive single-family home restoration paced over 1–3 discreet days',
+        typicalItems: 'Full single-family home cleanout paced over 1–3 quiet days',
         estimatedRange: '$1,399 – $2,499+',
       },
     ],
@@ -724,33 +724,33 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         heading: 'A Respectful, Judgment-Free Room-by-Room Sorting Process',
         paragraphs: [
-          'Asking for help with extreme clutter is one of the hardest calls a homeowner or adult child can make. At Safebound Junk Removal, our trained technicians arrive with patience, empathy, and genuine respect—never shock, rushing, or criticism. You remain in complete control of what stays and what leaves.',
-          'Rather than blindly shoveling belongings into bins, we work methodically through one room or walkway at a time using four clear zones: Keep, Donate, Recycle, and Discard. Our crew watches closely for tucked-away wedding albums, jewelry, cash, deeds, prescription records, and sentimental keepsakes, setting every personal find aside in labeled totes for your review.',
+          "Asking a stranger into a packed home takes real guts. When our team walks in, nobody stares, rushes you, or acts surprised. We've helped plenty of Palm Beach County families through this exact moment, and you're in charge of every single choice.",
+          "We don't shovel belongings blindly into trash bags. Instead, we work one room or hallway at a time using four clear piles: Keep, Donate, Recycle, and Discard. Our crew watches closely for wedding albums, jewelry, cash, deeds, and prescription records. Every personal find goes into labeled totes for your review.",
         ],
         bullets: [
-          'Discreet unmarked-truck option available on request for gated and HOA privacy',
+          'Discreet unmarked-truck option on request for gated communities and HOA privacy',
           'Dedicated Keepsake Watch for photos, heirlooms, cash, jewelry, and vital paperwork',
-          'Flexible pacing—complete in one decisive day or break into calm multi-day phases',
+          'Flexible schedule: clear everything in one day or split into calm multi-day visits',
           'Experienced working alongside families, elder-care advisors, and case managers',
         ],
       },
       {
         heading: 'Discreet Service for Palm Beach County HOAs & Code Deadlines',
         paragraphs: [
-          'In close-knit Palm Beach, Wellington, Boynton Beach, Delray Beach, and Boca Raton neighborhoods, privacy matters deeply—especially when a homeowner or senior parent is facing a landlord lease-cure notice, HOA violation letter, or municipal code-enforcement inspection deadline. Request our discreet arrival option and our team loads swiftly and quietly to avoid drawing unwanted neighborhood stares.',
-          'We prioritize restoring clear fire-egress hallways, safe bedroom access, unobstructed HVAC returns, functional bathrooms, and open kitchen counters first. Once unsafe piles are removed and hard floors are broom-swept, families can immediately schedule deep cleaners, pest control technicians, or home-health aides with total confidence.',
+          "Neighbors talk in tight-knit Palm Beach, Wellington, Boynton Beach, Delray Beach, and Boca Raton communities. Privacy matters even more when a homeowner or aging parent just got a lease-cure letter, an HOA warning, or a code-enforcement deadline. Ask for discreet arrival, and we'll load quietly and keep a low profile.",
+          "First, we open up safe fire-exit hallways, clear bedroom paths, unblock HVAC returns, and free up working bathrooms and kitchen counters. Once the heavy piles are gone and hard floors are broom-swept, you're ready to bring in deep cleaners, pest control, or home-health aides right away.",
         ],
       },
       {
         heading: 'Safety Standards, PPE & Clear Scope Guidance',
         paragraphs: [
-          'Every hoarding situation is unique, so we begin with a confidential, no-obligation walk-through—in person or via private video call—to map out estimated truck volume, sorting time, and honest pricing before any work starts. Our crews wear proper gloves, N95 dust masks, and protective gear for heavy dust, mildewed paper, and tightly stacked household goods.',
-          'Under our SAFE With Safebound™ promise, we are also upfront about safety boundaries: while our team excels at dry clutter, furniture, boxes, and general household hoarding cleanouts, if a residence contains severe biohazards, sewage, or active sharps requiring licensed remediation, we coordinate seamlessly alongside certified Palm Beach County biohazard specialists.',
+          "No two homes look the same, so we start with a private, no-pressure walk-through in person or over video call. We'll estimate truck volume, sorting time, and honest pricing before anyone lifts a box. Our crew wears gloves, N95 dust masks, and protective gear whenever we're dealing with heavy dust, damp paper, or high stacks.",
+          "Under our SAFE With Safebound™ promise, we're also straight with you about safety limits. We handle dry household clutter, furniture, stacked boxes, and general hoarding cleanouts. If a home has heavy biohazards, sewage, or loose sharps, licensed remediation comes first. We'll connect you directly with certified Palm Beach County biohazard crews so you aren't left guessing.",
         ],
       },
     ],
     ecoNote:
-      'Many items recovered during hoarding cleanouts are brand-new or gently used. With the homeowner’s approval, Safebound carefully separates clean clothing, unopened household goods, books, and solid furniture for Palm Beach County charities like Goodwill and Salvation Army, while recycling paper, cardboard, metals, and electronics through SWA centers.',
+      "Plenty of items uncovered during a hoarding cleanout are still brand-new or barely touched. With the homeowner's okay, we'll set aside clean clothing, unopened household goods, books, and sturdy furniture for Palm Beach County Goodwill and Salvation Army drop-offs. Paper, cardboard, metals, and electronics get recycled at SWA centers.",
     relatedServiceSlugs: [
       'estate-cleanouts',
       'property-cleanouts',
@@ -768,22 +768,22 @@ export const SERVICES_PART_2: ServiceItem[] = [
       {
         question: 'Can Safebound send an unmarked truck so neighbors do not notice?',
         answer:
-          'Yes. Privacy is a cornerstone of our hoarding service. Simply request discreet service when booking and we will schedule an unmarked-option vehicle and low-profile crew arrival to protect your family’s confidentiality in HOA or condo communities.',
+          "Yes, we do that all the time. Just tell us you'd like discreet service when you book, and we'll send an unmarked-option vehicle with a quiet crew. Your family's privacy stays protected in condo buildings and gated HOAs.",
       },
       {
         question: 'Will your crew accidentally throw away family photos or important papers?',
         answer:
-          'Never. Our team follows a careful Keepsake Watch protocol in every room, setting aside photographs, legal documents, mail, jewelry, and personal mementos into designated review boxes so you or your family approve every decision before anything leaves.',
+          "No, we won't rush past your memories. Our Keepsake Watch runs in every room. We set aside photos, legal papers, unopened mail, jewelry, and heirlooms in labeled review boxes. You or your family sign off before anything leaves.",
       },
       {
         question: 'Can we spread a large hoarding cleanout over multiple days?',
         answer:
-          'Absolutely. Some families prefer finishing everything in one day before a move or inspection, while others feel much more comfortable working in calm two-to-four-hour sessions across several days. We customize the schedule entirely around your emotional pace.',
+          "Of course. Some families want it cleared in one decisive day before a move or code inspection. Others do much better with calm two-to-four-hour sessions across several days. We'll build the schedule around what doesn't overwhelm your family.",
       },
       {
         question: 'Does the homeowner need to be present during the entire cleanout?',
         answer:
-          'That choice is completely yours. Homeowners are welcome to sit comfortably nearby and guide decisions, or an authorized family member, power of attorney, or estate representative can oversee the cleanout remotely with photo check-ins throughout the day.',
+          "That's totally up to your family. The homeowner can sit comfortably nearby and guide every choice. Or an authorized family member, power of attorney, or estate rep can direct us remotely while we text photo check-ins all day.",
       },
     ],
   },
