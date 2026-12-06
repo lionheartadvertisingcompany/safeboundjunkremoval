@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "audit": "node scripts/seo-audit.mjs",
-    "voice-audit": "node scripts/voice-audit.mjs"
+    "voice-audit": "node scripts/voice-audit.mjs",
+    "image-audit": "node scripts/image-audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

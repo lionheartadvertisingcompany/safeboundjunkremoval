@@ -12,7 +12,9 @@ import {
   buildServiceSchema,
   buildHowToSchema,
   buildFaqSchema,
+  buildImageObjectSchema,
 } from '@/lib/schema';
+import { getGeoImageMeta } from '@/data/imageGeo';
 import type { ServiceItem } from '@/types/content';
 
 export function getStaticPaths() {
@@ -30,9 +32,22 @@ const { service } = Astro.props;
 const relatedServices = getServicesBySlugs(service.relatedServiceSlugs);
 const featuredCities = getLocationsBySlugs(service.featuredCitySlugs);
 const canonicalPath = `/services/${service.slug}/`;
+const svcImgMeta = getGeoImageMeta(service.image);
 
 const schemaGraph = [
   buildLocalBusinessEntity(featuredCities.map((c) => c.city)),
+  buildImageObjectSchema({
+    url: service.image,
+    title: svcImgMeta.title,
+    caption: service.imageAlt,
+    width: svcImgMeta.width,
+    height: svcImgMeta.height,
+    city: svcImgMeta.city,
+    zip: svcImgMeta.zip,
+    lat: svcImgMeta.lat,
+    lng: svcImgMeta.lng,
+    representativeOfPage: true,
+  }),
   buildServiceSchema({
     name: `${service.shortTitle} in West Palm Beach, FL`,
     description: service.metaDescription,

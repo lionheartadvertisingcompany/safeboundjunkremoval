@@ -11,7 +11,9 @@ import {
   buildBreadcrumbSchema,
   buildBlogPostingSchema,
   buildFaqSchema,
+  buildImageObjectSchema,
 } from '@/lib/schema';
+import { getGeoImageMeta } from '@/data/imageGeo';
 import type { BlogPost } from '@/types/content';
 
 export function getStaticPaths() {
@@ -30,9 +32,22 @@ const relatedServices = getServicesBySlugs(post.relatedServiceSlugs);
 const relatedCities = getLocationsBySlugs(post.relatedCitySlugs);
 const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 const canonicalPath = `/blog/${post.slug}/`;
+const postImgMeta = getGeoImageMeta(post.image);
 
 const schemaGraph = [
   buildLocalBusinessEntity(),
+  buildImageObjectSchema({
+    url: post.image,
+    title: post.title,
+    caption: post.imageAlt,
+    width: postImgMeta.width,
+    height: postImgMeta.height,
+    city: postImgMeta.city,
+    zip: postImgMeta.zip,
+    lat: postImgMeta.lat,
+    lng: postImgMeta.lng,
+    representativeOfPage: true,
+  }),
   buildBlogPostingSchema({
     title: post.title,
     description: post.metaDescription,

@@ -228,3 +228,59 @@ export function buildBlogPostingSchema(params: {
     },
   };
 }
+
+export function buildImageObjectSchema(params: {
+  url: string;
+  title: string;
+  caption: string;
+  width: number;
+  height: number;
+  city: string;
+  state?: string;
+  zip: string;
+  lat: number;
+  lng: number;
+  representativeOfPage?: boolean;
+}) {
+  const fullUrl = params.url.startsWith('http') ? params.url : `${SITE.domain}${params.url}`;
+  const state = params.state ?? 'FL';
+  return {
+    '@type': 'ImageObject',
+    '@id': `${fullUrl}#image-${params.city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    url: fullUrl,
+    contentUrl: fullUrl,
+    encodingFormat: fullUrl.endsWith('.png')
+      ? 'image/png'
+      : fullUrl.endsWith('.jpg') || fullUrl.endsWith('.jpeg')
+        ? 'image/jpeg'
+        : 'image/webp',
+    width: { '@type': 'QuantitativeValue', value: params.width, unitCode: 'E37' },
+    height: { '@type': 'QuantitativeValue', value: params.height, unitCode: 'E37' },
+    name: params.title,
+    caption: params.caption,
+    description: params.caption,
+    representativeOfPage: params.representativeOfPage ?? true,
+    creator: { '@id': `${SITE.domain}/#localbusiness` },
+    copyrightHolder: { '@id': `${SITE.domain}/#localbusiness` },
+    creditText: `${SITE.name} (${params.city}, ${state})`,
+    copyrightNotice: `Copyright 2026 ${SITE.name}`,
+    license: `${SITE.domain}/terms-of-service/`,
+    acquireLicensePage: `${SITE.domain}/contact/`,
+    contentLocation: {
+      '@type': 'Place',
+      name: `${params.city}, ${state}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: params.city,
+        addressRegion: state,
+        postalCode: params.zip,
+        addressCountry: 'US',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: params.lat,
+        longitude: params.lng,
+      },
+    },
+  };
+}

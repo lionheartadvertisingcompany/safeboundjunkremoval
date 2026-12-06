@@ -38,4 +38,5 @@ Allow: /
 
 # Sitemaps & LLM Discovery
 Sitemap: https://www.safeboundjunkremoval.com/sitemap-index.xml
+Sitemap: https://www.safeboundjunkremoval.com/image-sitemap.xml
 Host: https://www.safeboundjunkremoval.com

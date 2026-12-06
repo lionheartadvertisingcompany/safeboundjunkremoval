@@ -11,6 +11,7 @@ import {
   buildBreadcrumbSchema,
   buildServiceSchema,
   buildFaqSchema,
+  buildImageObjectSchema,
 } from '@/lib/schema';
 import type { LocationItem } from '@/types/content';
 
@@ -32,6 +33,18 @@ const canonicalPath = `/locations/${loc.slug}/`;
 
 const schemaGraph = [
   buildLocalBusinessEntity([loc.city, ...nearbyCities.map((c) => c.city)]),
+  buildImageObjectSchema({
+    url: '/images/hero-safebound-crew.webp',
+    title: `Safebound Junk Removal Crew Serving ${loc.city}, FL`,
+    caption: `Uniformed Safebound Junk Removal crew and 18-cubic-yard dump truck serving ${loc.city}, FL (${loc.primaryZip}) within 25 miles of West Palm Beach.`,
+    width: 1200,
+    height: 675,
+    city: loc.city,
+    zip: loc.primaryZip,
+    lat: loc.lat,
+    lng: loc.lng,
+    representativeOfPage: true,
+  }),
   buildServiceSchema({
     name: `Junk Removal in ${loc.city}, FL`,
     description: loc.metaDescription,
