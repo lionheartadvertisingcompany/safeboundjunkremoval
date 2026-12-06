@@ -127,6 +127,22 @@ const jsonLdPayload = schemaGraph.length > 0
         </a>
 
         <nav class="main-nav" aria-label="Primary Navigation">
+          <a
+            href="/"
+            class="nav-link"
+            aria-current={currentPath === '/' ? 'page' : undefined}
+          >
+            Home
+          </a>
+
+          <a
+            href="/about/"
+            class="nav-link"
+            aria-current={currentPath === '/about/' ? 'page' : undefined}
+          >
+            About
+          </a>
+
           <div class="nav-dropdown">
             <a
               href="/services/"
@@ -147,7 +163,7 @@ const jsonLdPayload = schemaGraph.length > 0
             class="nav-link"
             aria-current={currentPath.startsWith('/locations/') ? 'page' : undefined}
           >
-            Service Areas (38 Cities)
+            Service Area
           </a>
 
           <a
@@ -164,14 +180,6 @@ const jsonLdPayload = schemaGraph.length > 0
             aria-current={currentPath.startsWith('/blog/') ? 'page' : undefined}
           >
             Blog
-          </a>
-
-          <a
-            href="/about/"
-            class="nav-link"
-            aria-current={currentPath === '/about/' ? 'page' : undefined}
-          >
-            About
           </a>
 
           <a
@@ -210,12 +218,12 @@ const jsonLdPayload = schemaGraph.length > 0
 
       <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
         <a href="/">Home</a>
-        <a href="/services/">All 12 Junk Removal Services</a>
-        <a href="/locations/">Service Areas (38 Palm Beach Cities)</a>
-        <a href="/pricing/">Transparent Volume Pricing</a>
-        <a href="/blog/">Palm Beach Junk Removal Blog</a>
-        <a href="/about/">About Safebound</a>
-        <a href="/contact/">Contact &amp; Free Quote</a>
+        <a href="/about/">About</a>
+        <a href="/services/">Services</a>
+        <a href="/locations/">Service Area</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
         <div class="mobile-drawer-actions">
           <a href={SITE.phoneHref} class="btn btn-outline btn-block">Call {SITE.phoneDisplay}</a>
           <a href="/contact/#quote-form" class="btn btn-primary btn-block">Book Free On-Site Estimate</a>
