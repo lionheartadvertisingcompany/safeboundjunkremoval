@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+
+const aboutFaqs = [
+  {
+    question: 'Is Safebound Junk Removal a franchise or a locally owned West Palm Beach company?',
+    answer:
+      'Safebound Junk Removal is locally operated right out of our West Palm Beach headquarters at 6051 Southern Blvd #400 alongside Safebound Moving & Storage. We run 100% in-house uniformed crews and company-owned dump trucks with zero out-of-state franchise middlemen.',
+  },
+  {
+    question: 'How does Safebound vet and train its junk removal crews?',
+    answer:
+      'Every crew member undergoes comprehensive background screening, safety lifting certification, property protection training (floors, walls, condo freight elevators), and Florida environmental disposal compliance before stepping onto a customer property.',
+  },
+  {
+    question: 'Can I receive a tax-deductible receipt for donated items?',
+    answer:
+      'Yes. When our crew delivers usable furniture, household goods, or appliances to Habitat for Humanity of Greater Palm Beach County ReStores or Goodwill Gulfstream on your behalf, we gladly email your itemized donation confirmation upon request.',
+  },
+  {
+    question: 'Does Safebound provide commercial Certificates of Insurance (COI)?',
+    answer:
+      'Yes. We routinely issue custom Certificates of Insurance naming Palm Beach condominium associations, country club HOAs, and Class-A commercial office towers as additional insured—often the very same day you book.',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about/' },
+  ]),
+  buildFaqSchema(aboutFaqs),
+];
+---
+
+<BaseLayout
+  title="About Safebound Junk Removal | West Palm Beach Local Team"
+  description="Meet Safebound Junk Removal in West Palm Beach: licensed in-house crews, 18-cu-yd trucks, 72% recycling rate, and moving+junk synergy across 38 cities."
+  canonicalPath="/about/"
+  ogImage="/images/eco-donation-sorting.webp"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">About Us</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">{SITE.tagline} • Headquartered in West Palm Beach, FL</span>
+      <h1>About Safebound Junk Removal</h1>
+      <p class="lead">
+        Born in West Palm Beach and built on moving-grade professionalism, Safebound delivers fast, licensed, eco-responsible junk hauling across every city within 25 miles.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div class="prose">
+        <h2 style="margin-top: 0;">Who Is Safebound Junk Removal?</h2>
+        <AeoAnswerBox
+          label="Company Overview"
+          answer="Safebound Junk Removal is a licensed, insured, locally operated hauling company headquartered at 6051 Southern Blvd #400 in West Palm Beach, Florida. Operating dedicated 18-cubic-yard in-house dump trucks alongside Safebound Moving & Storage, we serve 38 Palm Beach County cities with same-day availability and a 72% charity donation and recycling rate."
+        />
+        <p>
+          For over a decade, Palm Beach County homeowners and businesses have trusted the Safebound name for disciplined logistics, spotless white-glove property care, and honest upfront pricing. We launched <strong>Safebound Junk Removal</strong> to raise the bar in an industry too often split between overpriced national franchises and uninsured roadside haulers.
+        </p>
+        <p>
+          Because we operate our own dedicated fleet of 18-cubic-yard dump trucks right here on Southern Boulevard—minutes from I-95 and the Florida Turnpike—we control every step of your experience. From your first phone call or photo-quote submission to the final broom sweep of your driveway, you deal strictly with trained, background-checked Safebound employees who treat your home, condo elevator, and HOA rules with total respect.
+        </p>
+      </div>
+      <div class="feature-photo">
+        <img
+          src="/images/hero-safebound-crew.webp"
+          alt="Safebound Junk Removal crew members in royal blue uniforms beside a clean white dump truck in West Palm Beach"
+          width="1200"
+          height="675"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container prose" style="max-width: 960px;">
+      <h2>The 4 Pillars of “SAFE With Safebound™”</h2>
+      <div class="steps-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px 0 32px;">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Property-Safe Moving Protection</h3>
+          <p>We carry heavy-duty floor runners, padded hand trucks, and doorway protectors on every truck—protecting marble lobbies, wood stairs, and travertine pool decks from start to finish.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>100% In-House Uniformed Crews</h3>
+          <p>Zero gig-app strangers or unvetted subcontractors. Every specialist is background-checked, drug-screened, insured under commercial general liability and workers’ comp, and trained in safe lifting.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>72%+ Local Eco-Diversion</h3>
+          <p>We partner actively with Habitat for Humanity of Greater Palm Beach County ReStores, Goodwill Gulfstream, and certified Solid Waste Authority (SWA) recycling and Home Chemical centers.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3>Seamless Move + Junk Bundles</h3>
+          <p>Downsizing, relocating, or clearing an inherited estate? Combine our <a href="/services/estate-cleanouts/">estate cleanout</a> and <a href="/services/furniture-removal/">furniture hauling</a> seamlessly with residential or commercial moving timelines.</p>
+        </div>
+      </div>
+
+      <h2>Committed to Palm Beach County Communities</h2>
+      <p>
+        Every town in our 25-mile radius has its own character—from historic bungalows in <a href="/locations/lake-worth-beach/">Lake Worth Beach</a> and coastal towers in <a href="/locations/palm-beach/">Palm Beach</a> to equestrian estates in <a href="/locations/wellington/">Wellington</a> and booming new-construction communities in <a href="/locations/westlake/">Westlake</a>. We are proud to keep Palm Beach neighborhoods spotless, safe before and after hurricane season, and environmentally responsible for the next generation.
+      </p>
+
+      <div class="inline-service-callout">
+        <div>
+          <strong>Experience the Safebound Difference Today</strong>
+          <p>Call {SITE.phoneDisplay} or request your free no-obligation quote online in 60 seconds.</p>
+        </div>
+        <a href="/contact/#quote-form" class="btn btn-primary" style="text-decoration: none;">Get My Free Estimate →</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Questions About Safebound Junk Removal"
+    subtitle="Licensing, local headquarters, crew vetting, and eco-donation practices."
+    faqs={aboutFaqs}
+  />
+</BaseLayout>

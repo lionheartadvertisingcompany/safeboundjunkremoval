@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema } from '@/lib/schema';
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Terms of Service', url: '/terms-of-service/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Terms of Service | Safebound Junk Removal Palm Beach"
+  description="Review service terms, upfront volume pricing policies, prohibited hazardous materials, and scheduling guidelines for Safebound Junk Removal in Florida."
+  canonicalPath="/terms-of-service/"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Terms of Service</li>
+        </ol>
+      </nav>
+      <h1>Terms of Service</h1>
+      <p class="lead">Effective Date: {SITE.dateUpdated} • {SITE.name}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width: 860px;">
+      <h2>1. Online Estimates vs. Firm On-Site Quotes</h2>
+      <p>
+        Price ranges shown in our online volume calculator or provided over the phone are good-faith estimates based on typical 18-cubic-yard truck capacity. Every customer receives a firm, written all-inclusive price upon physical inspection on site before {SITE.name} begins loading. You are never charged if you decline an on-site quote.
+      </p>
+      <h2>2. Prohibited Hazardous Materials</h2>
+      <p>
+        In compliance with Florida Department of Environmental Protection (FDEP) and Solid Waste Authority of Palm Beach County (SWA) regulations, {SITE.name} cannot transport wet oil-based paints, automotive fuels, pressurized propane or oxygen tanks, asbestos, industrial solvents, ammunition, or medical biohazards.
+      </p>
+      <h2>3. Property Authorization &amp; Access</h2>
+      <p>
+        By authorizing removal, the customer confirms legal authority to dispose of or donate all designated items on the premises and agrees to provide legal parking and HOA/condo gate or freight-elevator access as applicable.
+      </p>
+      <h2>4. Contact Information</h2>
+      <p>
+        Questions regarding these terms may be directed to {SITE.name}, {SITE.address.full}, by email at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or by phone at <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

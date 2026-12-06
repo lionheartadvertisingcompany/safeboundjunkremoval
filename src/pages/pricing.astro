@@ -1,0 +1,164 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VolumeCalculator from '@/components/VolumeCalculator.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+
+const pricingFaqs = [
+  {
+    question: 'How does Safebound calculate junk removal prices in West Palm Beach?',
+    answer:
+      'Pricing is strictly volume-based on how much space your items fill inside our 18-cubic-yard dump truck—from a $109 minimum single-item load up to $699–$799 for a full truck. Labor, stairs, fuel, sweep-up, and Palm Beach County SWA disposal fees are all built into your upfront quote.',
+  },
+  {
+    question: 'Are there extra fees for dense heavy materials like concrete, tile, or roofing shingles?',
+    answer:
+      'Because Palm Beach County SWA transfer stations bill heavy construction debris by tonnage and DOT axle limits restrict how deeply trucks can safely carry concrete, brick, or dirt, dense bedload materials are quoted transparently by the half-cubic-yard bedload before work begins.',
+  },
+  {
+    question: 'Is full-service junk removal cheaper than renting a dumpster in Palm Beach County?',
+    answer:
+      'For loads under 18 cubic yards, full-service junk removal is frequently equal to or cheaper than a 15-yard dumpster once you factor in HOA permit headaches, driveway protection boards, SWA weight overages, and the days of heavy personal labor required to load a roll-off container yourself.',
+  },
+  {
+    question: 'Do I owe anything if I decline the on-site estimate?',
+    answer:
+      'Zero dollars. Every Safebound on-site estimate across our 25-mile West Palm Beach service radius is 100% free and no-obligation. If you love the price, our crew loads everything right then and there.',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Pricing', url: '/pricing/' },
+  ]),
+  buildFaqSchema(pricingFaqs),
+];
+---
+
+<BaseLayout
+  title="Junk Removal Prices West Palm Beach | Upfront Rates 2026"
+  description="Transparent West Palm Beach junk removal pricing starting at $109. Use our interactive truck-load calculator—labor, stairs & SWA disposal included."
+  canonicalPath="/pricing/"
+  ogImage="/images/hero-safebound-crew.webp"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Pricing</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">All-Inclusive Volume Pricing • No Hidden Franchise Fees</span>
+      <h1>West Palm Beach Junk Removal Pricing</h1>
+      <p class="lead">
+        Simple, honest, volume-based rates covering lifting, loading, condo stairs/elevators, Palm Beach County SWA transfer fees, and eco-sorting—confirmed in writing before we lift a single item.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <VolumeCalculator />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container prose" style="max-width: 960px;">
+      <h2>How Much Does Junk Removal Cost in West Palm Beach?</h2>
+      <AeoAnswerBox
+        label="2026 Pricing Quick Answer"
+        answer="In West Palm Beach and Palm Beach County, professional junk removal averages $109–$189 for single items or minimum loads, $249–$319 for a quarter truck, $419–$499 for a half truck, $569–$649 for three-quarters of a truck, and $699–$799 for a full 18-cubic-yard Safebound dump truck—all labor and disposal included."
+      />
+
+      <h2>Complete 18-Cubic-Yard Volume Rate Table</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Truck Volume Tier</th>
+              <th>Cubic Yards</th>
+              <th>Pickup-Truck Equivalent</th>
+              <th>All-Inclusive Price Range</th>
+              <th>Typical Palm Beach Job</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Single Item / Minimum</strong></td>
+              <td>1 – 2.5 cu. yds.</td>
+              <td>~½ Pickup Bed</td>
+              <td><strong>$109 – $189</strong></td>
+              <td><a href="/services/furniture-removal/">Sofa</a>, <a href="/services/mattress-removal/">mattress set</a>, or <a href="/services/appliance-removal/">refrigerator</a></td>
+            </tr>
+            <tr>
+              <td><strong>¼ Truck Load</strong></td>
+              <td>4.5 cu. yds.</td>
+              <td>~1.5 Pickup Loads</td>
+              <td><strong>$249 – $319</strong></td>
+              <td>Bedroom suite, patio set, or closet &amp; boxes purge</td>
+            </tr>
+            <tr>
+              <td><strong>½ Truck Load</strong></td>
+              <td>9.0 cu. yds.</td>
+              <td>~3 Pickup Loads</td>
+              <td><strong>$419 – $499</strong></td>
+              <td><a href="/services/garage-cleanouts/">1-car garage cleanout</a> or kitchen remodel debris</td>
+            </tr>
+            <tr>
+              <td><strong>¾ Truck Load</strong></td>
+              <td>13.5 cu. yds.</td>
+              <td>~4.5 Pickup Loads</td>
+              <td><strong>$569 – $649</strong></td>
+              <td>2-car garage cleanout or <a href="/services/hot-tub-shed-removal/">hot tub removal</a></td>
+            </tr>
+            <tr>
+              <td><strong>Full 18-Cu-Yd Truck</strong></td>
+              <td>18.0 cu. yds.</td>
+              <td>~6–7 Pickup Loads</td>
+              <td><strong>$699 – $799</strong></td>
+              <td><a href="/services/estate-cleanouts/">Whole-home estate</a> or <a href="/services/commercial-junk-removal/">office cleanout</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Our Larger 18-Cubic-Yard Trucks Save You Money</h2>
+      <p>
+        Many national franchise competitors run 14-to-15 cubic-yard box trucks while charging $750+ for a "full load." Safebound Junk Removal runs dedicated in-house <strong>18-cubic-yard high-sided dump trucks</strong> straight from our West Palm Beach headquarters—meaning up to 20% more hauling capacity per full load with zero franchise royalty markups passed onto local families.
+      </p>
+      <p>
+        Need to combine moving and decluttering? Ask about our <strong>Move + Junk Removal Bundle</strong> operated in conjunction with Safebound Moving &amp; Storage—saving you money both on your haul-away and by preventing unwanted furniture from consuming billable moving-truck cubic footage.
+      </p>
+
+      <h2>What Is Always Included in Every Safebound Estimate</h2>
+      <ul>
+        <li>Two or more background-checked, uniformed Safebound crew members handling 100% of indoor lifting and disassembly.</li>
+        <li>Protective floor runners, door-jamb shields, and freight-elevator compliance (including Certificates of Insurance for condos and HOAs).</li>
+        <li>All Palm Beach County Solid Waste Authority (SWA) transfer station tipping fees, appliance EPA recycling compliance, and fuel charges.</li>
+        <li>Priority donation drop-offs at local Habitat for Humanity ReStores and Goodwill Gulfstream with donation receipts upon request.</li>
+        <li>A thorough broom sweep of your garage, driveway, patio, or room once loading is complete.</li>
+      </ul>
+
+      <div class="inline-service-callout">
+        <div>
+          <strong>Want an Exact Quote From a Photo?</strong>
+          <p>Upload 1–3 smartphone photos on our quote page and receive an accurate estimate range in minutes—or call {SITE.phoneDisplay}.</p>
+        </div>
+        <a href="/contact/#quote-form" class="btn btn-primary" style="text-decoration: none;">Upload Photos &amp; Get Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Junk Removal Pricing FAQs"
+    subtitle="Zero hidden fees, clear volume tiers, and free no-obligation on-site quotes."
+    faqs={pricingFaqs}
+  />
+</BaseLayout>

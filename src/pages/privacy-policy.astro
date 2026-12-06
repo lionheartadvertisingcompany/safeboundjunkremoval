@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema } from '@/lib/schema';
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy-policy/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Privacy Policy | Safebound Junk Removal West Palm Beach"
+  description="Read how Safebound Junk Removal collects, uses, and protects your quote request information across our West Palm Beach and Palm Beach County website."
+  canonicalPath="/privacy-policy/"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Privacy Policy</li>
+        </ol>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="lead">Effective Date: {SITE.dateUpdated} • {SITE.name} ({SITE.address.full})</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width: 860px;">
+      <h2>1. Information We Collect</h2>
+      <p>
+        When you request a junk removal quote, schedule a pickup, or contact {SITE.name}, we collect only the contact and service details you voluntarily submit—such as your name, phone number, email address, service ZIP code, item descriptions, and optional item photographs used strictly to estimate truck volume and dispatch our West Palm Beach crews.
+      </p>
+      <h2>2. How We Use Your Information</h2>
+      <ul>
+        <li>To provide accurate upfront volume estimates and confirm same-day or next-day arrival windows.</li>
+        <li>To send appointment reminders, 20-minute crew arrival notifications, invoices, and requested donation receipts.</li>
+        <li>To issue property-specific Certificates of Insurance (COI) to condominium associations or HOAs at your request.</li>
+        <li>To improve website speed, accessibility, and local service availability across Palm Beach County.</li>
+      </ul>
+      <h2>3. Zero Data Selling &amp; SMS Consent</h2>
+      <p>
+        {SITE.name} never sells, rents, or trades customer contact lists or phone numbers to third-party lead brokers or marketing aggregators. When you provide your mobile number to receive a quote or arrival confirmation, you may opt out of SMS updates at any time by replying STOP.
+      </p>
+      <h2>4. Data Security &amp; Contact</h2>
+      <p>
+        We maintain administrative and technical safeguards to protect submitted quote records. To update or request deletion of your contact information, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

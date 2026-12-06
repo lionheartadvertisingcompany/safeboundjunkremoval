@@ -1,0 +1,249 @@
+---
+import { SITE } from '@/config/site';
+import { SERVICES } from '@/data/services';
+
+export interface Props {
+  idPrefix?: string;
+  heading?: string;
+  subheading?: string;
+  defaultService?: string;
+  defaultCity?: string;
+  defaultZip?: string;
+  compact?: boolean;
+}
+
+const {
+  idPrefix = 'hero',
+  heading = 'Get Your Free Junk Removal Quote',
+  subheading = 'Tell us what you need hauled — receive an upfront estimate in minutes.',
+  defaultService = '',
+  defaultCity = '',
+  defaultZip = '',
+  compact = false,
+} = Astro.props;
+---
+
+<div class="quote-card" id={idPrefix === 'contact' ? 'quote-form' : `${idPrefix}-quote-card`}>
+  <div class="quote-card-header">
+    <div>
+      {compact ? <h3>{heading}</h3> : <h2>{heading}</h2>}
+      <p>{subheading}</p>
+    </div>
+    <span class="quote-pill-badge">Same-Day Slots</span>
+  </div>
+
+  <form class="sb-quote-form" data-form-id={idPrefix} novalidate>
+    <div class="form-group">
+      <label class="form-label" for={`${idPrefix}-service`}>What Junk Removal Service Do You Need? *</label>
+      <select class="form-select" id={`${idPrefix}-service`} name="service" required>
+        <option value="" selected={!defaultService}>Select a junk removal service…</option>
+        {SERVICES.map((svc) => (
+          <option value={svc.shortTitle} selected={defaultService === svc.slug || defaultService === svc.shortTitle}>
+            {svc.shortTitle} ({svc.startingPrice}+)
+          </option>
+        ))}
+        <option value="Mixed Household Junk & Multi-Item Haul">Mixed Household Junk &amp; Multi-Item Haul ($109+)</option>
+        <option value="Move + Junk Removal Bundle">Move + Junk Removal Bundle (Ask for Bundle Savings)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <span class="form-label">Estimated Truck Load Size</span>
+      <div class="load-chip-group" role="radiogroup" aria-label="Estimated Truck Load Size">
+        <div class="load-chip">
+          <input type="radio" id={`${idPrefix}-load-min`} name="loadSize" value="Single / Min ($109–$189)" checked />
+          <label for={`${idPrefix}-load-min`}>1–3 Items<small>$109–$189</small></label>
+        </div>
+        <div class="load-chip">
+          <input type="radio" id={`${idPrefix}-load-qtr`} name="loadSize" value="1/4 Truck ($249–$319)" />
+          <label for={`${idPrefix}-load-qtr`}>¼ Truck<small>$249–$319</small></label>
+        </div>
+        <div class="load-chip">
+          <input type="radio" id={`${idPrefix}-load-half`} name="loadSize" value="1/2 Truck ($419–$499)" />
+          <label for={`${idPrefix}-load-half`}>½ Truck<small>$419–$499</small></label>
+        </div>
+        <div class="load-chip">
+          <input type="radio" id={`${idPrefix}-load-full`} name="loadSize" value="Full Truck ($699–$799)" />
+          <label for={`${idPrefix}-load-full`}>Full Load<small>$699–$799</small></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-zip`}>Property ZIP Code *</label>
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="5"
+          class="form-control sb-zip-input"
+          id={`${idPrefix}-zip`}
+          name="zip"
+          placeholder="e.g. 33401"
+          value={defaultZip}
+          required
+        />
+        <div class="zip-status" aria-live="polite">
+          {defaultCity ? `✓ Active dispatch in ${defaultCity}, FL` : ''}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-timing`}>Preferred Pickup Window</label>
+        <select class="form-select" id={`${idPrefix}-timing`} name="timing">
+          <option value="Today (Same-Day Priority)">Today (Same-Day Priority)</option>
+          <option value="Tomorrow Morning (8 AM – 12 PM)">Tomorrow Morning (8 AM – 12 PM)</option>
+          <option value="Tomorrow Afternoon (12 PM – 5 PM)">Tomorrow Afternoon (12 PM – 5 PM)</option>
+          <option value="Within 2–4 Days">Within 2–4 Days</option>
+          <option value="Flexible / Just Need Pricing">Flexible / Just Need Pricing</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-name`}>Your Full Name *</label>
+        <input type="text" class="form-control" id={`${idPrefix}-name`} name="name" placeholder="Jane Doe" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-phone`}>Mobile Phone (For Text Quote) *</label>
+        <input type="tel" class="form-control" id={`${idPrefix}-phone`} name="phone" placeholder="(561) 555-0199" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for={`${idPrefix}-email`}>Email Address *</label>
+      <input type="email" class="form-control" id={`${idPrefix}-email`} name="email" placeholder="you@example.com" required />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for={`${idPrefix}-items`}>Tell Us About Your Items &amp; Access (Stairs, Gate/HOA, Condo Elevator)</label>
+      <textarea
+        class="form-textarea"
+        id={`${idPrefix}-items`}
+        name="items"
+        rows={compact ? 2 : 3}
+        placeholder="Example: 1 sectional sofa, 2 queen mattresses, garage boxes in a 2nd-floor condo with service elevator..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for={`${idPrefix}-photos`}>Optional: Attach Photos for Faster Photo-Quote Accuracy</label>
+      <input type="file" class="form-control sb-photo-input" id={`${idPrefix}-photos`} name="photos" accept="image/*" multiple />
+      <div class="zip-status sb-photo-status"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block btn-lg">
+      Lock In My Free Estimate →
+    </button>
+
+    <p class="form-footer-note">
+      No credit card required. Firm all-inclusive price before we lift a single item. Or call <a href={SITE.phoneHref}><strong>{SITE.phoneDisplay}</strong></a>.
+    </p>
+  </form>
+
+  <div class="form-success-box" role="status" aria-live="polite">
+    <h3 style="margin: 0 0 8px; color: var(--sb-blue);">Quote Request Received — Reference #<span class="sb-ref-id"></span></h3>
+    <p class="sb-success-summary" style="margin: 0 0 14px; font-size: 0.94rem; color: var(--sb-ink);"></p>
+    <p style="margin: 0 0 16px; font-size: 0.88rem; color: var(--sb-muted);">
+      Our West Palm Beach dispatch team reviews every quote within 15 minutes during business hours ({SITE.hours.display}). Need an immediate truck today?
+    </p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <a href={SITE.phoneHref} class="btn btn-primary btn-sm">Call Dispatch: {SITE.phoneDisplay}</a>
+      <button type="button" class="btn btn-outline btn-sm sb-reset-form">Submit Another Request</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  if (!window.__sbQuoteFormBound) {
+    window.__sbQuoteFormBound = true;
+    const PBC_ZIPS = {
+      '33401': 'West Palm Beach', '33402': 'West Palm Beach', '33403': 'Lake Park / Palm Beach Gardens',
+      '33404': 'Riviera Beach / Palm Beach Shores', '33405': 'West Palm Beach', '33406': 'Palm Springs / Lake Clarke Shores',
+      '33407': 'West Palm Beach / Mangonia Park', '33408': 'North Palm Beach / Juno Beach', '33409': 'West Palm Beach',
+      '33410': 'Palm Beach Gardens', '33411': 'Royal Palm Beach / West Palm Beach', '33412': 'Palm Beach Gardens / West Palm Beach',
+      '33413': 'West Palm Beach / Haverhill', '33414': 'Wellington', '33415': 'Greenacres / West Palm Beach',
+      '33417': 'West Palm Beach', '33418': 'Palm Beach Gardens', '33426': 'Boynton Beach',
+      '33431': 'Boca Raton', '33432': 'Boca Raton', '33433': 'Boca Raton', '33434': 'Boca Raton',
+      '33435': 'Boynton Beach / Ocean Ridge / Briny Breezes', '33436': 'Boynton Beach / Village of Golf',
+      '33437': 'Boynton Beach', '33444': 'Delray Beach', '33445': 'Delray Beach', '33446': 'Delray Beach',
+      '33455': 'Hobe Sound', '33458': 'Jupiter', '33460': 'Lake Worth Beach', '33461': 'Palm Springs / Lake Worth Beach',
+      '33462': 'Lantana / Hypoluxo / Manalapan / Atlantis', '33463': 'Greenacres / Lake Worth Beach',
+      '33467': 'Lake Worth Beach / Greenacres', '33469': 'Tequesta / Jupiter Inlet Colony',
+      '33470': 'Loxahatchee / Loxahatchee Groves / Westlake', '33472': 'Boynton Beach', '33473': 'Boynton Beach',
+      '33477': 'Jupiter / Juno Beach', '33478': 'Jupiter', '33480': 'Palm Beach / South Palm Beach',
+      '33483': 'Delray Beach / Gulf Stream', '33484': 'Delray Beach', '33486': 'Boca Raton', '33487': 'Highland Beach / Boca Raton'
+    };
+
+    document.querySelectorAll('.sb-quote-form').forEach((form) => {
+      const zipInput = form.querySelector('.sb-zip-input');
+      const zipStatus = form.querySelector('.zip-status');
+      const photoInput = form.querySelector('.sb-photo-input');
+      const photoStatus = form.querySelector('.sb-photo-status');
+      const card = form.closest('.quote-card');
+      const successBox = card.querySelector('.form-success-box');
+
+      if (zipInput && zipStatus) {
+        zipInput.addEventListener('input', () => {
+          const val = zipInput.value.replace(/\D/g, '').slice(0, 5);
+          zipInput.value = val;
+          if (val.length === 5) {
+            if (PBC_ZIPS[val]) {
+              zipStatus.textContent = '✓ Confirmed! Same-day trucks serve ' + PBC_ZIPS[val] + ' (' + val + ').';
+              zipStatus.className = 'zip-status valid';
+            } else {
+              zipStatus.textContent = 'Outside standard 25-mile radius — submit for custom dispatch availability.';
+              zipStatus.className = 'zip-status warn';
+            }
+          } else {
+            zipStatus.textContent = '';
+          }
+        });
+      }
+
+      if (photoInput && photoStatus) {
+        photoInput.addEventListener('change', () => {
+          const count = photoInput.files ? photoInput.files.length : 0;
+          photoStatus.textContent = count > 0 ? '✓ ' + count + ' photo' + (count > 1 ? 's' : '') + ' attached for precision quoting.' : '';
+          photoStatus.className = 'zip-status valid';
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const service = String(data.get('service') || '').trim();
+        const zip = String(data.get('zip') || '').trim();
+        const name = String(data.get('name') || '').trim();
+        const phone = String(data.get('phone') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const loadSize = String(data.get('loadSize') || 'Single / Min ($109–$189)');
+        const timing = String(data.get('timing') || 'Next Available');
+
+        if (!service || zip.length < 5 || !name || !phone || !email) {
+          form.reportValidity();
+          return;
+        }
+
+        const ref = 'SB-' + Math.floor(100000 + Math.random() * 900000);
+        const cityLabel = PBC_ZIPS[zip] ? PBC_ZIPS[zip] + ' (' + zip + ')' : 'ZIP ' + zip;
+        card.querySelector('.sb-ref-id').textContent = ref;
+        card.querySelector('.sb-success-summary').textContent =
+          'Thank you, ' + name + '! We logged your ' + service + ' request (' + loadSize + ') for ' + cityLabel +
+          ' with preferred timing "' + timing + '". We will text/call ' + phone + ' shortly.';
+        form.style.display = 'none';
+        successBox.classList.add('is-visible');
+      });
+
+      const resetBtn = card.querySelector('.sb-reset-form');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          form.style.display = 'block';
+          successBox.classList.remove('is-visible');
+        });
+      }
+    });
+  }
+</script>

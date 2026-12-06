@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+
+const contactFaqs = [
+  {
+    question: 'How fast will Safebound respond to my online quote request?',
+    answer:
+      'During operating hours (7:00 AM – 8:00 PM daily), our local West Palm Beach dispatch team reviews and responds to quote requests within 15 minutes via call or text. Submissions sent overnight are prioritized first thing at 7:00 AM.',
+  },
+  {
+    question: 'Can I text photos of my junk for a faster estimate?',
+    answer:
+      'Yes! You can attach smartphone photos right inside the form on this page or call (561) 510-7191 and our dispatcher will provide a direct SMS photo-quote number so you get an accurate price range in minutes.',
+  },
+  {
+    question: 'What payment methods does Safebound Junk Removal accept?',
+    answer:
+      'We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover), Zelle, cash, and corporate checks for pre-approved commercial accounts and property management companies—always payable only after your space is swept clean.',
+  },
+  {
+    question: 'Do I have to be home for curbside junk pickup?',
+    answer:
+      'Not necessarily. If your items are staged safely in your driveway, carport, or side yard, we can text you a firm quote upon arrival, haul everything away once you approve, text you a spotless after-photo, and process payment securely online.',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Contact & Free Quote', url: '/contact/' },
+  ]),
+  buildFaqSchema(contactFaqs),
+];
+---
+
+<BaseLayout
+  title="Contact Safebound Junk Removal | Free West Palm Quote"
+  description="Book same-day junk removal in West Palm Beach & Palm Beach County. Fill out our fast quote form, upload photos, or call (561) 510-7191 for upfront pricing."
+  canonicalPath="/contact/"
+  ogImage="/images/hero-safebound-crew.webp"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Contact &amp; Free Quote</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">15-Minute Local Dispatch Response • 7 Days a Week</span>
+      <h1>Request Your Free Junk Removal Quote</h1>
+      <p class="lead">
+        Tell us specifically what you need removed, verify your Palm Beach ZIP code, and optionally attach photos for the fastest, most accurate estimate in West Palm Beach.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-layout" style="grid-template-columns: 1.15fr 0.85fr;">
+      <div>
+        <QuoteForm
+          idPrefix="contact"
+          heading="Custom Junk Removal Request Form"
+          subheading="Select your exact service and load size—zero obligation, firm upfront price before lifting."
+        />
+      </div>
+
+      <div style="display: grid; gap: 22px;">
+        <div class="step-card">
+          <span class="eyebrow">West Palm Beach Dispatch HQ</span>
+          <h2 style="font-size: 1.45rem; margin-bottom: 14px;">Speak Directly With Our Local Team</h2>
+          <p style="margin: 0 0 12px;">
+            <strong>Phone (Call or Text):</strong><br />
+            <a href={SITE.phoneHref} style="font-size: 1.35rem; font-weight: 800; font-family: var(--font-display);">{SITE.phoneDisplay}</a>
+          </p>
+          <p style="margin: 0 0 12px;">
+            <strong>Headquarters Address:</strong><br />
+            {SITE.address.full}
+          </p>
+          <p style="margin: 0 0 12px;">
+            <strong>Email Quotes &amp; Commercial COIs:</strong><br />
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <p style="margin: 0;">
+            <strong>Operating Hours:</strong><br />
+            {SITE.hours.display} (Same-Day Slots Available)
+          </p>
+        </div>
+
+        <div class="step-card" style="background: var(--sb-blue-50); border-color: var(--sb-blue-200);">
+          <h3 style="margin-bottom: 10px;">What Happens Next?</h3>
+          <ol style="margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.94rem; color: var(--sb-ink);">
+            <li><strong>Instant Review:</strong> Our West Palm Beach dispatcher reviews your items, photos, and ZIP code within 15 minutes.</li>
+            <li><strong>2-Hour Arrival Window:</strong> Pick a same-day or next-day slot that fits your schedule (plus a 20-minute arrival text).</li>
+            <li><strong>Firm On-Site Price:</strong> Approve your all-inclusive quote on site—only pay once your junk is gone and swept spotless.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <h3 style="margin-bottom: 10px;">Commercial, Realtor &amp; HOA Accounts</h3>
+          <p style="margin: 0 0 12px; font-size: 0.93rem;">
+            Managing multi-unit <a href="/services/property-cleanouts/">eviction or foreclosure cleanouts</a>, <a href="/services/estate-cleanouts/">estate turnovers</a>, or <a href="/services/commercial-junk-removal/">office liquidations</a> across Palm Beach County? Ask our desk about priority commercial scheduling, Net-15 billing, and same-day COI certificates.
+          </p>
+          <a href="/locations/" class="btn btn-outline btn-sm">Verify All 38 Service Cities →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Booking & Quote FAQs"
+    subtitle="Everything you need to know about scheduling, payment methods, and contactless curbside pickup."
+    faqs={contactFaqs}
+  />
+</BaseLayout>

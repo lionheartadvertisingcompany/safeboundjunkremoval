@@ -1,0 +1,184 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { BLOG_POSTS } from '@/data/blog';
+import { getServicesBySlugs } from '@/data/services';
+import { getLocationsBySlugs } from '@/data/locations';
+import {
+  buildLocalBusinessEntity,
+  buildBreadcrumbSchema,
+  buildBlogPostingSchema,
+  buildFaqSchema,
+} from '@/lib/schema';
+import type { BlogPost } from '@/types/content';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const relatedServices = getServicesBySlugs(post.relatedServiceSlugs);
+const relatedCities = getLocationsBySlugs(post.relatedCitySlugs);
+const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+const canonicalPath = `/blog/${post.slug}/`;
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBlogPostingSchema({
+    title: post.title,
+    description: post.metaDescription,
+    url: canonicalPath,
+    image: post.image,
+    datePublished: post.publishDate,
+    dateModified: post.updatedDate,
+    category: post.category,
+    keywords: post.keywords,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog/' },
+    { name: post.title, url: canonicalPath },
+  ]),
+  buildFaqSchema(post.faqs),
+];
+---
+
+<BaseLayout
+  title={post.metaTitle}
+  description={post.metaDescription}
+  canonicalPath={canonicalPath}
+  ogImage={post.image}
+  ogType="article"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/blog/">Blog</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{post.category}</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">{post.category} • {post.readTime} • Updated {post.updatedDate}</span>
+      <h1>{post.title}</h1>
+      <p class="lead">{post.excerpt}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-layout">
+      <article class="prose">
+        <div class="feature-photo" style="margin-bottom: 26px;">
+          <img
+            src={post.image}
+            alt={post.imageAlt}
+            width="960"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <h2 style="margin-top: 0;">{post.quickAnswerQuestion}</h2>
+        <AeoAnswerBox label="Key Takeaway" answer={post.quickAnswer} />
+
+        <div set:html={post.bodyHtml} />
+
+        <!-- CONTEXTUAL INTERLINKING BOX BACK TO RELATED SERVICES -->
+        <div class="inline-service-callout" style="display: block;">
+          <strong style="margin-bottom: 10px;">Need Professional Help in Palm Beach County? Explore Related Services:</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            {relatedServices.map((svc) => (
+              <a href={`/services/${svc.slug}/`} class="btn btn-primary btn-sm" style="text-decoration: none;">
+                {svc.shortTitle} ({svc.startingPrice}+) →
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {relatedCities.length > 0 && (
+          <div>
+            <h3>Local Cities Covered in This Guide</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              {relatedCities.map((city) => (
+                <a href={`/locations/${city.slug}/`} class="city-pill" style="text-decoration: none; padding: 9px 14px;">
+                  <span>{city.city}, FL</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </article>
+
+      <aside class="sticky-sidebar" aria-label="Book Junk Removal">
+        <QuoteForm
+          idPrefix={`blog-${post.slug}`}
+          heading="Get a Free Local Quote"
+          subheading="Skip the guesswork—get an upfront estimate from our West Palm Beach team."
+          defaultService={relatedServices[0]?.shortTitle ?? ''}
+          compact={true}
+        />
+
+        <div class="step-card" style="padding: 20px;">
+          <h3 style="margin-bottom: 12px;">Services Mentioned</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+            {relatedServices.map((svc) => (
+              <li>
+                <a href={`/services/${svc.slug}/`} style="font-weight: 700; display: block;">
+                  {svc.shortTitle} →
+                </a>
+                <span style="font-size: 0.82rem; color: var(--sb-muted);">Starting at {svc.startingPrice} • {svc.turnaroundBadge}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MORE RELATED ARTICLES -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Keep Reading</span>
+        <h2>More Palm Beach Junk Removal Guides</h2>
+        <p>Practical local resources to help you save money, stay HOA-compliant, and recycle responsibly.</p>
+      </div>
+      <div class="blog-grid">
+        {otherPosts.map((other) => (
+          <article class="blog-card">
+            <a href={`/blog/${other.slug}/`}>
+              <img src={other.image} alt={other.imageAlt} width="960" height="600" class="blog-card-img" loading="lazy" decoding="async" />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-meta">{other.category} • {other.readTime}</div>
+              <h3><a href={`/blog/${other.slug}/`}>{other.title}</a></h3>
+              <p>{other.excerpt}</p>
+              <a href={`/blog/${other.slug}/`} style="font-weight: 800; font-family: var(--font-display); font-size: 0.9rem;">
+                Read Guide →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Quick Questions About This Topic"
+    subtitle="Concise answers optimized for Palm Beach County homeowners and property managers."
+    faqs={post.faqs}
+  />
+</BaseLayout>

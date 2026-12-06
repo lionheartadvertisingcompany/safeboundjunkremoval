@@ -1,0 +1,36 @@
+---
+import type { FaqItem } from '@/lib/schema';
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  faqs: FaqItem[];
+}
+
+const {
+  title = 'Frequently Asked Questions',
+  subtitle = 'Direct answers to the most common junk removal questions in West Palm Beach and Palm Beach County.',
+  faqs,
+} = Astro.props;
+---
+
+<section class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Direct Answers &amp; Pricing Clarity</span>
+      <h2>{title}</h2>
+      <p>{subtitle}</p>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((faq, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>{faq.question}</summary>
+          <div class="faq-answer">
+            <p style="margin: 0;">{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

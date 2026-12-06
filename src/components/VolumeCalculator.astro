@@ -1,0 +1,135 @@
+---
+import { SITE } from '@/config/site';
+
+const tiers = [
+  {
+    id: 'min',
+    label: 'Minimum',
+    percent: 14,
+    price: '$109 – $189',
+    cubic: '1 – 2.5 Cubic Yards (~½ Pickup Bed)',
+    examples: 'Single sofa, king mattress & box spring, washer/dryer pair, or 1 refrigerator',
+  },
+  {
+    id: 'quarter',
+    label: '¼ Truck',
+    percent: 28,
+    price: '$249 – $319',
+    cubic: '4.5 Cubic Yards (~1.5 Pickup Loads)',
+    examples: 'Bedroom furniture set, sectional sofa + coffee table, or small closet/patio cleanout',
+  },
+  {
+    id: 'half',
+    label: '½ Truck',
+    percent: 52,
+    price: '$419 – $499',
+    cubic: '9 Cubic Yards (~3 Pickup Loads)',
+    examples: 'Standard 1-car garage cleanout, living + dining room furniture, or small remodel debris',
+  },
+  {
+    id: 'threeq',
+    label: '¾ Truck',
+    percent: 76,
+    price: '$569 – $649',
+    cubic: '13.5 Cubic Yards (~4.5 Pickup Loads)',
+    examples: '2-car garage cleanout, condo estate clear-out, or hot tub + deck timber removal',
+  },
+  {
+    id: 'full',
+    label: 'Full Truck',
+    percent: 100,
+    price: '$699 – $799',
+    cubic: '18 Cubic Yards (~6–7 Pickup Loads)',
+    examples: 'Whole-home estate cleanout, multi-room foreclosure, office suite, or heavy construction haul',
+  },
+];
+---
+
+<div class="calculator-shell" id="volume-estimator">
+  <div>
+    <span class="eyebrow">Transparent Volume Pricing</span>
+    <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 10px;">
+      Interactive Truck-Load Junk Estimator
+    </h2>
+    <p style="margin: 0 0 20px; color: var(--sb-muted);">
+      Just like the top national haulers — only with <strong>larger 18-cubic-yard in-house dump trucks</strong> and zero franchise surcharges. Select how much space your items fill to see your estimated Palm Beach County range:
+    </p>
+
+    <div class="truck-bed-visual">
+      <div style="display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 0.84rem; font-weight: 800; color: var(--sb-black); margin-bottom: 8px;">
+        <span>Safebound 18-Cu-Yd Truck Bed Fill</span>
+        <span id="calc-fill-label" style="color: var(--sb-blue);">½ Truck (52%)</span>
+      </div>
+      <div class="truck-meter-track" aria-hidden="true">
+        <div class="truck-meter-fill" id="calc-fill-bar" style="width: 52%;"></div>
+      </div>
+      <div id="calc-cubic" style="font-size: 0.88rem; font-weight: 700; color: var(--sb-ink);">
+        9 Cubic Yards (~3 Pickup Loads)
+      </div>
+    </div>
+
+    <div class="calc-tiers" role="tablist" aria-label="Select Truck Load Volume">
+      {tiers.map((tier, idx) => (
+        <button
+          type="button"
+          class={`calc-tier-btn ${idx === 2 ? 'active' : ''}`}
+          data-tier-percent={tier.percent}
+          data-tier-label={tier.label}
+          data-tier-price={tier.price}
+          data-tier-cubic={tier.cubic}
+          data-tier-examples={tier.examples}
+          role="tab"
+          aria-selected={idx === 2 ? 'true' : 'false'}
+        >
+          {tier.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="calc-result-panel">
+    <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sb-blue-sky); font-weight: 800;">
+      Estimated All-Inclusive Range
+    </div>
+    <div class="calc-price-big" id="calc-price">$419 – $499</div>
+    <p id="calc-examples" style="margin: 0 0 16px; font-size: 0.94rem; color: rgba(255,255,255,0.9);">
+      Standard 1-car garage cleanout, living + dining room furniture, or small remodel debris
+    </p>
+    <ul>
+      <li>All labor, heavy lifting &amp; stairs included</li>
+      <li>Palm Beach County SWA disposal &amp; recycling fees included</li>
+      <li>Final sweep-up &amp; donation drop-off receipt included</li>
+    </ul>
+    <div style="display: grid; gap: 10px;">
+      <a href="/contact/#quote-form" class="btn btn-primary btn-block">Book Free On-Site Estimate →</a>
+      <a href={SITE.phoneHref} class="btn btn-outline-white btn-block btn-sm">Call {SITE.phoneDisplay} for Instant Quote</a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  const calcButtons = document.querySelectorAll('.calc-tier-btn');
+  const fillBar = document.getElementById('calc-fill-bar');
+  const fillLabel = document.getElementById('calc-fill-label');
+  const cubicEl = document.getElementById('calc-cubic');
+  const priceEl = document.getElementById('calc-price');
+  const exEl = document.getElementById('calc-examples');
+
+  calcButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      calcButtons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const pct = btn.getAttribute('data-tier-percent');
+      const label = btn.getAttribute('data-tier-label');
+      if (fillBar) fillBar.style.width = pct + '%';
+      if (fillLabel) fillLabel.textContent = label + ' (' + pct + '%)';
+      if (cubicEl) cubicEl.textContent = btn.getAttribute('data-tier-cubic');
+      if (priceEl) priceEl.textContent = btn.getAttribute('data-tier-price');
+      if (exEl) exEl.textContent = btn.getAttribute('data-tier-examples');
+    });
+  });
+</script>

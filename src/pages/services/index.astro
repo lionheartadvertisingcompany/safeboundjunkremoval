@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { SERVICES } from '@/data/services';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+
+const categories = ['All Services', 'Residential', 'Cleanouts', 'Outdoor & Heavy', 'Commercial & Eco'];
+
+const faqs = [
+  {
+    question: 'What items can Safebound Junk Removal haul away in West Palm Beach?',
+    answer:
+      'Safebound removes virtually all non-hazardous residential and commercial items, including sofas, mattresses, refrigerators, washers, garage clutter, estate contents, renovation drywall and tile, palm fronds, hurricane fence debris, office cubicles, electronics, hot tubs, and backyard sheds.',
+  },
+  {
+    question: 'Are there any items Safebound cannot legally haul?',
+    answer:
+      'For crew safety and Florida environmental compliance, we cannot haul wet oil-based paints, gasoline, pressurized propane cylinders, asbestos, medical biohazards, or industrial solvents. We gladly direct Palm Beach County residents to free SWA Home Chemical & Recycling Centers for those materials.',
+  },
+  {
+    question: 'Can I combine different junk categories in a single pickup?',
+    answer:
+      'Yes. You never pay separate trip charges for mixing furniture, appliances, yard waste, and garage boxes. Our crew packs everything efficiently into one 18-cubic-yard truck so you pay a single transparent volume rate.',
+  },
+  {
+    question: 'Do I have to drag heavy items to the curb before you arrive?',
+    answer:
+      'Never. Safebound is 100% full-service. Leave furniture upstairs, refrigerators in the kitchen, or boxes stacked inside your garage or storage unit. Our uniformed crew handles all lifting, disassembly, floor protection, and final sweep-up.',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+  ]),
+  buildFaqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Junk Removal Services West Palm Beach | All 12 Services"
+  description="Explore all 12 full-service junk removal solutions in West Palm Beach & Palm Beach County: furniture, appliances, cleanouts, debris & commercial hauling."
+  canonicalPath="/services/"
+  ogImage="/images/services/furniture-removal.webp"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Services</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">12 Specialized Hauling Solutions • {SITE.tagline}</span>
+      <h1>Full-Service Junk Removal in West Palm Beach, FL</h1>
+      <p class="lead">
+        From single-item couch and appliance pickups to whole-house estate cleanouts, hurricane storm debris, and COI-insured commercial office decommissioning—every service includes lifting, sweep-up, and eco-sorting.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 960px; margin: 0 auto 36px;">
+        <AeoAnswerBox
+          label="Services Overview — Quick Answer"
+          answer="Safebound Junk Removal offers 12 specialized residential and commercial hauling services across West Palm Beach and 38 Palm Beach County cities. Starting at $109, our uniformed in-house crews remove furniture, appliances, mattresses, construction debris, storm waste, hot tubs, e-waste, and full estates with 72% charity donation and SWA recycling diversion."
+        />
+      </div>
+
+      <div class="corridor-tabs" role="tablist" aria-label="Filter junk removal services by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`corridor-tab svc-cat-btn ${idx === 0 ? 'active' : ''}`}
+            data-svc-cat={cat}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="services-grid" id="all-services-grid">
+        {SERVICES.map((svc) => (
+          <article class="service-card" data-card-cat={svc.category}>
+            <a href={`/services/${svc.slug}/`} class="service-card-media">
+              <img src={svc.image} alt={svc.imageAlt} width="960" height="720" loading="lazy" decoding="async" />
+              <span class="service-card-tag">{svc.turnaroundBadge}</span>
+            </a>
+            <div class="service-card-body">
+              <h3><a href={`/services/${svc.slug}/`}>{svc.shortTitle}</a></h3>
+              <p>{svc.cardSummary}</p>
+              <div class="service-card-footer">
+                <span class="service-card-price">From {svc.startingPrice}</span>
+                <a href={`/services/${svc.slug}/`} class="service-card-link">Explore Service →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container prose" style="max-width: 920px;">
+      <h2>How Safebound Protects Your Palm Beach Home &amp; Property During Every Haul</h2>
+      <p>
+        Hiring a discount pickup truck off classifieds exposes homeowners to scratched travertine floors, dented condo elevators, and illegal roadside dumping liability. Operated out of our West Palm Beach facility at <strong>{SITE.address.full}</strong> alongside Safebound Moving &amp; Storage, our hauling specialists bring moving-grade protection to every junk removal job—door-jamb pads, heavy-duty neoprene floor runners, padded appliance dollies, and full commercial general liability coverage.
+      </p>
+      <p>
+        Whether you manage a waterfront estate on Palm Beach Island, a gated single-family residence in Wellington or Palm Beach Gardens, or a multi-floor office suite along Flagler Drive, our dispatch desk issues same-day Certificates of Insurance (COI), coordinates tight freight-elevator reservations, and arrives inside a guaranteed two-hour arrival window. Better yet, you only pay for the exact volume your items occupy inside our spacious 18-cubic-yard dump trucks—never padded hourly labor clocks.
+      </p>
+      <h2>Responsible Palm Beach County Disposal &amp; Charity Donation Routing</h2>
+      <p>
+        Every load we pick up is sorted for reuse before anything ever approaches a transfer station scale. Clean sofas, dressers, dining sets, shelving, and working household appliances are delivered first to <strong>Habitat for Humanity of Greater Palm Beach County ReStores</strong> in West Palm Beach, Greenacres, and Delray Beach as well as Goodwill Gulfstream. Recyclable metals, EPA-compliant refrigerants, concrete, clean wood, yard waste, and electronics are routed to designated <strong>Solid Waste Authority of Palm Beach County (SWA)</strong> recovery stations—keeping over 72% of collected volume out of local landfills.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+        <a href="/contact/#quote-form" class="btn btn-primary" style="text-decoration: none;">Request Your Free Quote →</a>
+        <a href="/locations/" class="btn btn-outline" style="text-decoration: none;">Check Your Palm Beach City</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Junk Removal Service FAQs"
+    subtitle="Answers on accepted items, bundling loads, and full-service indoor lifting."
+    faqs={faqs}
+  />
+
+  <script is:inline>
+    const svcBtns = document.querySelectorAll('.svc-cat-btn');
+    const svcCards = document.querySelectorAll('#all-services-grid .service-card');
+    svcBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-svc-cat');
+        svcBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        svcCards.forEach((card) => {
+          const ok = cat === 'All Services' || card.getAttribute('data-card-cat') === cat;
+          card.style.display = ok ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

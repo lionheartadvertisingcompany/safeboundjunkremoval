@@ -1,0 +1,230 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { LOCATIONS, getLocationsBySlugs } from '@/data/locations';
+import { getServicesBySlugs } from '@/data/services';
+import {
+  buildLocalBusinessEntity,
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  buildFaqSchema,
+} from '@/lib/schema';
+import type { LocationItem } from '@/types/content';
+
+export function getStaticPaths() {
+  return LOCATIONS.map((loc) => ({
+    params: { slug: loc.slug },
+    props: { loc },
+  }));
+}
+
+interface Props {
+  loc: LocationItem;
+}
+
+const { loc } = Astro.props;
+const nearbyCities = getLocationsBySlugs(loc.nearbySlugs);
+const topServices = getServicesBySlugs(loc.topServiceSlugs);
+const canonicalPath = `/locations/${loc.slug}/`;
+
+const schemaGraph = [
+  buildLocalBusinessEntity([loc.city, ...nearbyCities.map((c) => c.city)]),
+  buildServiceSchema({
+    name: `Junk Removal in ${loc.city}, FL`,
+    description: loc.metaDescription,
+    url: canonicalPath,
+    image: '/images/hero-safebound-crew.webp',
+    startingPrice: '$109',
+    itemsAccepted: topServices.map((s) => `${s.shortTitle} in ${loc.city}`),
+    cities: [loc.city],
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Service Areas', url: '/locations/' },
+    { name: `${loc.city}, FL`, url: canonicalPath },
+  ]),
+  buildFaqSchema(loc.faqs),
+];
+---
+
+<BaseLayout
+  title={loc.metaTitle}
+  description={loc.metaDescription}
+  canonicalPath={canonicalPath}
+  ogImage="/images/hero-safebound-crew.webp"
+  geoPlacename={`${loc.city}, Florida`}
+  geoPosition={`${loc.lat};${loc.lng}`}
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/locations/">Service Areas</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{loc.city}, FL</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">
+        {loc.corridor} • {loc.distanceMiles === 0 ? 'West Palm Beach HQ' : `${loc.distanceMiles} Miles from HQ (${loc.driveMinutes})`}
+      </span>
+      <h1>{loc.h1}</h1>
+      <p class="lead">{loc.heroLead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-layout">
+      <article class="prose">
+        <h2 style="margin-top: 0;">{loc.quickAnswerQuestion}</h2>
+        <AeoAnswerBox label={`${loc.city} Quick Answer`} answer={loc.quickAnswer} />
+
+        <!-- Hyper-Local City Dispatch Fact Sheet -->
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{loc.city}, FL Dispatch Profile</th>
+                <th>Local Safebound Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ZIP Codes Served</strong></td>
+                <td>{loc.zips.join(', ')}</td>
+              </tr>
+              <tr>
+                <td><strong>Typical Truck Dispatch Time</strong></td>
+                <td>{loc.driveMinutes} from West Palm Beach HQ ({SITE.address.street})</td>
+              </tr>
+              <tr>
+                <td><strong>Key Neighborhoods &amp; Corridors</strong></td>
+                <td>{loc.neighborhoods.join(', ')}</td>
+              </tr>
+              <tr>
+                <td><strong>Nearest Recycling / Transfer Facility</strong></td>
+                <td>{loc.nearestSwaStation}</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Local Donation Partner</strong></td>
+                <td>{loc.nearestDonationPartner}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>{loc.city} Municipal Bulk Pickup vs. Safebound Full-Service Hauling</h2>
+        <p>{loc.municipalTrashSummary}</p>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Comparison Factor</th>
+                <th>Safebound Junk Removal</th>
+                <th>{loc.city} Curbside Bulk Pickup</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loc.comparisonRows.map((row) => (
+                <tr>
+                  <td><strong>{row.factor}</strong></td>
+                  <td>{row.safebound}</td>
+                  <td>{row.municipal}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {loc.sections.map((sec) => (
+          <section>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul>
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <h2>Nearby Palm Beach Communities We Also Serve</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+          {nearbyCities.map((near) => (
+            <a href={`/locations/${near.slug}/`} class="city-pill" style="text-decoration: none; padding: 9px 14px;">
+              <span>{near.city}, FL</span>
+              <span class="dist">{near.distanceMiles === 0 ? 'HQ' : `${near.distanceMiles} mi`}</span>
+            </a>
+          ))}
+          <a href="/locations/" class="city-pill" style="text-decoration: none; padding: 9px 14px; border-color: var(--sb-blue); color: var(--sb-blue);">
+            <span>All 38 Service Areas →</span>
+          </a>
+        </div>
+      </article>
+
+      <aside class="sticky-sidebar" aria-label={`Request Quote in ${loc.city}`}>
+        <QuoteForm
+          idPrefix={`loc-${loc.slug}`}
+          heading={`Free ${loc.city} Junk Quote`}
+          subheading={`Same-day & next-day hauling in ${loc.city} (${loc.primaryZip}).`}
+          defaultCity={loc.city}
+          defaultZip={loc.primaryZip}
+          compact={true}
+        />
+
+        <div class="step-card" style="padding: 20px;">
+          <h3 style="margin-bottom: 10px;">Direct {loc.city} Dispatch</h3>
+          <p style="margin: 0 0 10px; font-size: 0.9rem;">
+            Speak directly with our West Palm Beach scheduling desk—never an out-of-state call center.
+          </p>
+          <a href={SITE.phoneHref} class="btn btn-black btn-block btn-sm">Call {SITE.phoneDisplay}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- POPULAR SERVICES IN THIS CITY -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Full-Service Hauling in {loc.city}</span>
+        <h2>Most Requested Junk Removal Services in {loc.city}, FL</h2>
+        <p>Every service below includes two uniformed Safebound crew members, indoor lifting, floor protection, sweep-up, and responsible local disposal.</p>
+      </div>
+      <div class="services-grid">
+        {topServices.map((svc) => (
+          <article class="service-card">
+            <a href={`/services/${svc.slug}/`} class="service-card-media">
+              <img src={svc.image} alt={svc.imageAlt} width="960" height="720" loading="lazy" decoding="async" />
+              <span class="service-card-tag">{svc.turnaroundBadge}</span>
+            </a>
+            <div class="service-card-body">
+              <h3><a href={`/services/${svc.slug}/`}>{svc.shortTitle} in {loc.city}</a></h3>
+              <p>{svc.cardSummary}</p>
+              <div class="service-card-footer">
+                <span class="service-card-price">From {svc.startingPrice}</span>
+                <a href={`/services/${svc.slug}/`} class="service-card-link">Explore Service →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title={`${loc.city}, FL Junk Removal FAQs`}
+    subtitle={`Local answers about pricing, HOA/condo access, bulk rules, and same-day scheduling in ${loc.city}.`}
+    faqs={loc.faqs}
+  />
+</BaseLayout>

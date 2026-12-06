@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="Page Not Found | Safebound Junk Removal West Palm Beach"
+  description="The page you requested could not be found. Browse our West Palm Beach junk removal services, 38 Palm Beach County service areas, or request a free quote."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="section" style="text-align: center; padding: 96px 0;">
+    <div class="container" style="max-width: 680px;">
+      <span class="eyebrow">404 — Page Hauled Away</span>
+      <h1 style="font-size: clamp(2.1rem, 4vw, 3rem); margin-bottom: 14px;">Looks Like We Already Hauled That Page Away!</h1>
+      <p style="font-size: 1.06rem; color: var(--sb-muted); margin-bottom: 28px;">
+        The page you’re looking for may have moved. Use the links below to explore our 12 junk removal services, 38 Palm Beach County cities, or lock in a free quote.
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn-primary">Return to Homepage</a>
+        <a href="/services/" class="btn btn-outline">View All 12 Services</a>
+        <a href="/contact/#quote-form" class="btn btn-black">Get Free Quote</a>
+      </div>
+      <p style="margin-top: 22px; font-size: 0.92rem; color: var(--sb-muted);">
+        Need same-day dispatch? Call <a href={SITE.phoneHref}><strong>{SITE.phoneDisplay}</strong></a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

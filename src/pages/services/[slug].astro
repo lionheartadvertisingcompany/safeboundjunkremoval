@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { SERVICES, getServicesBySlugs } from '@/data/services';
+import { getLocationsBySlugs } from '@/data/locations';
+import {
+  buildLocalBusinessEntity,
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  buildHowToSchema,
+  buildFaqSchema,
+} from '@/lib/schema';
+import type { ServiceItem } from '@/types/content';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const relatedServices = getServicesBySlugs(service.relatedServiceSlugs);
+const featuredCities = getLocationsBySlugs(service.featuredCitySlugs);
+const canonicalPath = `/services/${service.slug}/`;
+
+const schemaGraph = [
+  buildLocalBusinessEntity(featuredCities.map((c) => c.city)),
+  buildServiceSchema({
+    name: `${service.shortTitle} in West Palm Beach, FL`,
+    description: service.metaDescription,
+    url: canonicalPath,
+    image: service.image,
+    startingPrice: service.startingPrice,
+    itemsAccepted: service.itemsAccepted,
+    cities: featuredCities.map((c) => c.city),
+  }),
+  buildHowToSchema(
+    `How ${service.shortTitle} Works in West Palm Beach`,
+    `Book fast, insured ${service.shortTitle.toLowerCase()} across West Palm Beach and Palm Beach County with Safebound Junk Removal.`
+  ),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: service.shortTitle, url: canonicalPath },
+  ]),
+  buildFaqSchema(service.faqs),
+];
+---
+
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  canonicalPath={canonicalPath}
+  ogImage={service.image}
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/services/">Services</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{service.shortTitle}</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">{service.turnaroundBadge} • Starting at {service.startingPrice}</span>
+      <h1>{service.h1}</h1>
+      <p class="lead">{service.heroLead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-layout">
+      <article class="prose">
+        <div class="feature-photo" style="margin-bottom: 26px;">
+          <img
+            src={service.image}
+            alt={service.imageAlt}
+            width="960"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <h2 style="margin-top: 0;">{service.quickAnswerQuestion}</h2>
+        <AeoAnswerBox label="Direct Answer" answer={service.quickAnswer} />
+
+        <h2>Items Included in Our {service.shortTitle} Service</h2>
+        <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 20px; margin-bottom: 26px;">
+          {service.itemsAccepted.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <h2>Upfront {service.shortTitle} Pricing in West Palm Beach</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Truck Load Tier</th>
+                <th>Typical {service.shortTitle} Scope</th>
+                <th>Estimated Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {service.pricingTable.map((row) => (
+                <tr>
+                  <td><strong>{row.loadTier}</strong></td>
+                  <td>{row.typicalItems}</td>
+                  <td><strong>{row.estimatedRange}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {service.sections.map((sec) => (
+          <section>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul>
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <div class="inline-service-callout">
+          <div>
+            <strong>Eco-Friendly Palm Beach Donation &amp; SWA Disposal</strong>
+            <p>{service.ecoNote}</p>
+          </div>
+          <a href="/pricing/" class="btn btn-primary btn-sm">See Full Volume Pricing</a>
+        </div>
+
+        <h2>Top Palm Beach Cities We Serve for {service.shortTitle}</h2>
+        <p>
+          Our West Palm Beach headquarters dispatches daily across every municipality within 25 miles. Explore local rules and response times in your city:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+          {featuredCities.map((city) => (
+            <a href={`/locations/${city.slug}/`} class="city-pill" style="text-decoration: none; padding: 9px 14px;">
+              <span>{city.city}, FL</span>
+            </a>
+          ))}
+          <a href="/locations/" class="city-pill" style="text-decoration: none; padding: 9px 14px; border-color: var(--sb-blue); color: var(--sb-blue);">
+            <span>All 38 Cities →</span>
+          </a>
+        </div>
+      </article>
+
+      <aside class="sticky-sidebar" aria-label="Request Service Quote">
+        <QuoteForm
+          idPrefix={`svc-${service.slug}`}
+          heading={`Book ${service.shortTitle}`}
+          subheading={`Pre-selected for ${service.shortTitle}. Upfront on-site quote with zero obligation.`}
+          defaultService={service.shortTitle}
+          compact={true}
+        />
+
+        <div class="step-card" style="padding: 20px;">
+          <h3 style="margin-bottom: 10px;">Why {SITE.tagline}</h3>
+          <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem; color: var(--sb-muted); display: grid; gap: 6px;">
+            <li><strong>In-House Uniformed Crews</strong> — Never subcontractors</li>
+            <li><strong>18-Cubic-Yard Dump Trucks</strong> — Bigger volume value</li>
+            <li><strong>COI Ready</strong> — Approved for Palm Beach condos &amp; HOAs</li>
+            <li><strong>72% Recycled / Donated</strong> — Local SWA &amp; ReStore routing</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RELATED SERVICES INTERLINKING -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Bundle &amp; Save on Truck Volume</span>
+        <h2>Related Junk Removal Services</h2>
+        <p>Combine multiple item categories into one single Safebound truckload for the lowest per-cubic-yard rate.</p>
+      </div>
+      <div class="services-grid">
+        {relatedServices.map((rel) => (
+          <article class="service-card">
+            <a href={`/services/${rel.slug}/`} class="service-card-media">
+              <img src={rel.image} alt={rel.imageAlt} width="960" height="720" loading="lazy" decoding="async" />
+              <span class="service-card-tag">{rel.turnaroundBadge}</span>
+            </a>
+            <div class="service-card-body">
+              <h3><a href={`/services/${rel.slug}/`}>{rel.shortTitle}</a></h3>
+              <p>{rel.cardSummary}</p>
+              <div class="service-card-footer">
+                <span class="service-card-price">From {rel.startingPrice}</span>
+                <a href={`/services/${rel.slug}/`} class="service-card-link">View Service →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title={`${service.shortTitle} FAQs — West Palm Beach`}
+    subtitle={`Common questions answered about ${service.shortTitle.toLowerCase()} pricing, preparation, and Palm Beach County disposal.`}
+    faqs={service.faqs}
+  />
+</BaseLayout>

@@ -1,0 +1,428 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import VolumeCalculator from '@/components/VolumeCalculator.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import { SITE } from '@/config/site';
+import { SERVICES } from '@/data/services';
+import { LOCATIONS, CORRIDORS } from '@/data/locations';
+import { BLOG_POSTS } from '@/data/blog';
+import {
+  buildLocalBusinessEntity,
+  buildWebSiteEntity,
+  buildFaqSchema,
+  buildHowToSchema,
+} from '@/lib/schema';
+
+const homeFaqs = [
+  {
+    question: 'How much does junk removal cost in West Palm Beach, FL?',
+    answer:
+      'Junk removal in West Palm Beach starts at $109 for a single item or minimum load and ranges from $249–$319 for a quarter truck, $419–$499 for a half truck, and $699–$799 for a full 18-cubic-yard dump truck. Every Safebound quote includes labor, lifting, sweep-up, and Palm Beach County SWA disposal fees.',
+  },
+  {
+    question: 'Do you offer same-day junk removal across Palm Beach County?',
+    answer:
+      'Yes. Because Safebound Junk Removal dispatches dedicated in-house dump trucks directly from our headquarters at 6051 Southern Blvd in West Palm Beach, we offer same-day and next-day two-hour arrival windows across all 38 municipalities within a 25-mile radius.',
+  },
+  {
+    question: 'Which cities within 25 miles of West Palm Beach do you serve?',
+    answer:
+      'We serve West Palm Beach, Palm Beach, Palm Beach Gardens, Jupiter, Tequesta, Hobe Sound, Juno Beach, North Palm Beach, Riviera Beach, Lake Park, Royal Palm Beach, Wellington, Loxahatchee, Westlake, Lake Worth Beach, Lantana, Greenacres, Boynton Beach, Delray Beach, Highland Beach, Boca Raton, and every coastal enclave in between.',
+  },
+  {
+    question: 'Are you licensed and insured for Palm Beach condos and gated HOAs?',
+    answer:
+      'Yes. Safebound Junk Removal is fully licensed and carries commercial general liability and workers’ compensation coverage. We routinely furnish same-day Certificates of Insurance (COI) for high-rise oceanfront condos in Palm Beach, Singer Island, and Highland Beach as well as gated country clubs in Wellington and Palm Beach Gardens.',
+  },
+  {
+    question: 'What happens to my usable furniture and appliances after pickup?',
+    answer:
+      'We divert over 72% of hauled loads away from landfills. Clean furniture and household goods go first to local charities including Habitat for Humanity of Greater Palm Beach County ReStores and Goodwill Gulfstream, while appliances, metals, and e-waste are sorted at certified Solid Waste Authority (SWA) recycling centers.',
+  },
+  {
+    question: 'Can I bundle junk removal with a residential or commercial move?',
+    answer:
+      'Absolutely. Operated alongside Safebound Moving & Storage in West Palm Beach, our in-house crews can clear unwanted furniture, garage clutter, or office fixtures right before or after your move—saving you money by eliminating unnecessary items from your moving truck.',
+  },
+];
+
+const reviews = [
+  {
+    quote:
+      'Cleared our entire 2-car garage and two old sectionals in Flamingo Park in under 90 minutes. Upfront price matched the final invoice to the penny and they swept the epoxy floor spotless.',
+    author: 'Michael R.',
+    meta: 'West Palm Beach (33401) • Garage & Furniture Removal',
+  },
+  {
+    quote:
+      'Our Palm Beach condo association required a strict COI and 2-hour freight elevator slot. Safebound sent the COI the same morning, padded our elevator walls, and donated our dining set to Habitat ReStore.',
+    author: 'Catherine D.',
+    meta: 'Palm Beach (33480) • Estate Cleanout',
+  },
+  {
+    quote:
+      'Way better than renting a dumpster that our Wellington HOA would have fined us for. Their crew tore down our old spa and hauled renovation tile debris out the exact same afternoon we called.',
+    author: 'David & Sarah K.',
+    meta: 'Wellington (33414) • Hot Tub & Construction Debris',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(LOCATIONS.map((c) => c.city)),
+  buildWebSiteEntity(),
+  buildHowToSchema(
+    'How to Book Full-Service Junk Removal in West Palm Beach',
+    'Schedule fast, eco-friendly residential or commercial junk hauling anywhere within 25 miles of West Palm Beach with Safebound Junk Removal.'
+  ),
+  buildFaqSchema(homeFaqs),
+];
+---
+
+<BaseLayout
+  title="West Palm Beach Junk Removal | Same-Day Safebound Hauling"
+  description="Top-rated junk removal in West Palm Beach & 38 Palm Beach County cities. Upfront volume pricing from $109, licensed crews, 72% recycled. Get a free quote!"
+  canonicalPath="/"
+  ogImage="/images/hero-safebound-crew.webp"
+  schemaGraph={schemaGraph}
+>
+  <!-- HERO SECTION WITH EMBEDDED SERVICE-SPECIFIC QUOTE FORM -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow eyebrow-dark">★ {SITE.stats.ratingValue}/5 Rated • {SITE.tagline}</span>
+        <h1 class="hero-title">
+          West Palm Beach <span>Junk Removal</span> — Fast, Safe &amp; Upfront
+        </h1>
+        <p class="hero-lead">
+          Point to what you want gone and our uniformed, background-checked in-house crew does every bit of heavy lifting, loading, sweep-up, and Palm Beach County eco-recycling—serving <strong>West Palm Beach and all 38 cities within 25 miles</strong>.
+        </p>
+
+        <ul class="hero-trust-list">
+          <li><span class="hero-check" aria-hidden="true">✓</span> Upfront Volume Pricing From {SITE.pricing.minimumLoad}</li>
+          <li><span class="hero-check" aria-hidden="true">✓</span> Same-Day &amp; Next-Day Local Trucks</li>
+          <li><span class="hero-check" aria-hidden="true">✓</span> Licensed, Insured &amp; Condo COI Ready</li>
+          <li><span class="hero-check" aria-hidden="true">✓</span> {SITE.stats.diversionRate} Donated or Recycled Locally</li>
+        </ul>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href={SITE.phoneHref} class="btn btn-white">Call {SITE.phoneDisplay}</a>
+          <a href="#services-showcase" class="btn btn-outline-white">Explore All 12 Services</a>
+        </div>
+
+        <div class="hero-photo-frame">
+          <img
+            src="/images/hero-safebound-crew.webp"
+            alt="Uniformed Safebound Junk Removal crew beside a clean white dump truck in a sunny West Palm Beach driveway"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-photo-caption">
+            Dedicated In-House West Palm Beach Fleet • 6051 Southern Blvd HQ
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <QuoteForm
+          idPrefix="home"
+          heading="Request Your Free Junk Quote"
+          subheading="Select your service, enter your ZIP, and lock in upfront pricing."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST & AUTHORITY METRICS STRIP -->
+  <section class="trust-bar" aria-label="Safebound Trust Metrics">
+    <div class="container trust-grid">
+      <div class="trust-metric">
+        <strong>{SITE.stats.ratingValue} ★</strong>
+        <span>{SITE.stats.reviewCount}+ Verified Local Reviews</span>
+      </div>
+      <div class="trust-metric">
+        <strong>38 Cities</strong>
+        <span>Full 25-Mile WPB Radius</span>
+      </div>
+      <div class="trust-metric">
+        <strong>18 Cu. Yds.</strong>
+        <span>High-Capacity In-House Trucks</span>
+      </div>
+      <div class="trust-metric">
+        <strong>{SITE.stats.diversionRate}</strong>
+        <span>Diverted to Charity &amp; Recycling</span>
+      </div>
+      <div class="trust-metric">
+        <strong>0 Hidden Fees</strong>
+        <span>Labor, SWA &amp; Sweep Included</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECT-ANSWER AEO / AIO / GEO AUTHORITY INTRO -->
+  <section class="section section-sm">
+    <div class="container" style="max-width: 960px;">
+      <AeoAnswerBox
+        label="West Palm Beach Junk Removal — Quick Answer"
+        answer="Safebound Junk Removal provides same-day, full-service residential and commercial junk hauling across West Palm Beach and every city within a 25-mile radius, including Palm Beach, Palm Beach Gardens, Jupiter, Wellington, Lake Worth Beach, Boynton Beach, Delray Beach, and Boca Raton. All-inclusive volume pricing starts at $109 with zero hidden labor or landfill fees."
+      />
+    </div>
+  </section>
+
+  <!-- ALL 12 SERVICES SHOWCASE WITH BESPOKE SERVICE PHOTOGRAPHY -->
+  <section class="section section-surface" id="services-showcase">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Full-Service Residential &amp; Commercial Hauling</span>
+        <h2>What We Haul Across Palm Beach County</h2>
+        <p>
+          Whether you need a single sofa lifted out of an Intracoastal condo or a full multi-load estate, garage, or commercial cleanout, choose your exact service below for transparent pricing and same-day availability.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        {SERVICES.map((svc) => (
+          <article class="service-card">
+            <a href={`/services/${svc.slug}/`} class="service-card-media" aria-label={`Learn about ${svc.shortTitle}`}>
+              <img
+                src={svc.image}
+                alt={svc.imageAlt}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="service-card-tag">{svc.turnaroundBadge}</span>
+            </a>
+            <div class="service-card-body">
+              <h3><a href={`/services/${svc.slug}/`}>{svc.shortTitle}</a></h3>
+              <p>{svc.cardSummary}</p>
+              <div class="service-card-footer">
+                <span class="service-card-price">From {svc.startingPrice}</span>
+                <a href={`/services/${svc.slug}/`} class="service-card-link">
+                  View Service →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TRUCK-LOAD PRICING ESTIMATOR -->
+  <section class="section" id="pricing-estimator">
+    <div class="container">
+      <VolumeCalculator />
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS 3-STEP CONVERSION FLOW -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Simple 3-Step Process</span>
+        <h2>Point to Your Junk. Watch It Disappear Safely.</h2>
+        <p>
+          Modeled on the smoothest customer experience in the industry, our West Palm Beach hauling process eliminates lifting, dumpster permits, and scheduling stress.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Pick Your 2-Hour Window</h3>
+          <p>
+            Submit the instant form above or call <a href={SITE.phoneHref}><strong>{SITE.phoneDisplay}</strong></a>. We confirm your 25-mile service ZIP immediately and send a courtesy text 20 minutes before arrival.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Approve Your Firm Upfront Price</h3>
+          <p>
+            Our uniformed Safebound crew inspects your items on site and quotes one guaranteed all-inclusive volume price covering labor, stairs, fuel, and Palm Beach County SWA disposal fees—never surprise add-ons.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>We Load, Sweep &amp; Eco-Sort</h3>
+          <p>
+            We protect walls, doorways, and condo elevators while carrying everything out, sweep the cleared area clean, and route usable items to local Habitat ReStore donation bays and certified recycling facilities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECO-FRIENDLY PALM BEACH DISPOSAL & IN-HOUSE FLEET DIFFERENCE -->
+  <section class="section">
+    <div class="container split-grid">
+      <div class="feature-photo">
+        <img
+          src="/images/eco-donation-sorting.webp"
+          alt="Safebound Junk Removal team unloading gently used furniture and donation boxes at a sunny Palm Beach community donation bay"
+          width="1200"
+          height="675"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="prose">
+        <span class="eyebrow">Eco-First Hauling &amp; Local Accountability</span>
+        <h2 style="margin-top: 0;">Why Palm Beach Homeowners Choose Safebound Over National Franchises</h2>
+        <p>
+          National franchise call centers route your booking to out-of-state dispatchers and tack on corporate royalty fees. Safebound Junk Removal runs <strong>100% in-house crews and 18-cubic-yard dump trucks</strong> directly from our headquarters at <strong>{SITE.address.full}</strong>, backed by the same background-checked standards that built West Palm Beach’s trusted Safebound moving reputation.
+        </p>
+        <p>
+          Every truckload is hand-sorted to divert over <strong>72% of materials</strong> out of county landfills. Gently used furniture, cabinetry, and household goods go directly to <strong>Habitat for Humanity of Greater Palm Beach County ReStores</strong> (Military Trail, Greenacres, and Delray Beach) and Goodwill Gulfstream—with tax-deductible donation receipts provided on request. Scrap metal, appliances, concrete, yard waste, and electronics are processed through certified <strong>Solid Waste Authority of Palm Beach County (SWA)</strong> recovery facilities.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+          <a href="/about/" class="btn btn-primary">About Safebound</a>
+          <a href="/pricing/" class="btn btn-outline">See Full Pricing Guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 25-MILE WEST PALM BEACH SERVICE AREA EXPLORER (ALL 38 CITIES) -->
+  <section class="section section-surface" id="service-areas">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Complete 25-Mile Palm Beach Coverage</span>
+        <h2>Every City We Serve Within 25 Miles of West Palm Beach</h2>
+        <p>
+          Click your city below for local response times, ZIP codes covered, HOA &amp; condo COI procedures, municipal bulk-trash comparisons, and city-specific junk removal pricing.
+        </p>
+      </div>
+
+      <div class="corridor-tabs" role="tablist" aria-label="Filter cities by Palm Beach corridor">
+        <button type="button" class="corridor-tab active" data-corridor="all" role="tab" aria-selected="true">
+          All 38 Cities
+        </button>
+        {CORRIDORS.map((corridor) => (
+          <button type="button" class="corridor-tab" data-corridor={corridor} role="tab" aria-selected="false">
+            {corridor}
+          </button>
+        ))}
+      </div>
+
+      <div class="city-pill-grid" id="home-city-grid">
+        {LOCATIONS.map((loc) => (
+          <a href={`/locations/${loc.slug}/`} class="city-pill" data-city-corridor={loc.corridor}>
+            <span>{loc.city}</span>
+            <span class="dist">{loc.distanceMiles === 0 ? 'HQ' : `${loc.distanceMiles} mi`}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFIED LOCAL TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Trusted Across Palm Beach County</span>
+        <h2>What Local Homeowners &amp; Property Managers Say</h2>
+        <p>Real cleanouts completed safely across West Palm Beach, Palm Beach Island, Wellington, and surrounding coastal communities.</p>
+      </div>
+      <div class="reviews-grid">
+        {reviews.map((rev) => (
+          <blockquote class="review-card" style="margin: 0;">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-quote">“{rev.quote}”</p>
+            <div class="review-author">{rev.author}</div>
+            <div class="review-meta">{rev.meta}</div>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG RESOURCES PREVIEW -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Local Guides &amp; Disposal Rules</span>
+        <h2>Palm Beach Junk Removal &amp; Eco-Disposal Guides</h2>
+        <p>Up-to-date local guides on SWA bulk rules, junk removal pricing, HOA dumpster restrictions, donation centers, and hurricane prep.</p>
+      </div>
+
+      <div class="blog-grid">
+        {BLOG_POSTS.slice(0, 3).map((post) => (
+          <article class="blog-card">
+            <a href={`/blog/${post.slug}/`}>
+              <img
+                src={post.image}
+                alt={post.imageAlt}
+                width="960"
+                height="600"
+                class="blog-card-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div class="blog-card-body">
+              <div class="blog-meta">{post.category} • {post.readTime}</div>
+              <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+              <p>{post.excerpt}</p>
+              <a href={`/blog/${post.slug}/`} style="font-weight: 800; font-family: var(--font-display); font-size: 0.9rem;">
+                Read Full Guide →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="/blog/" class="btn btn-outline">Browse All 10 Local Guides →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <FaqSection
+    title="West Palm Beach Junk Removal FAQs"
+    subtitle="Clear, straightforward answers on pricing, same-day dispatch, condo COI requirements, and Palm Beach County recycling."
+    faqs={homeFaqs}
+  />
+
+  <!-- FINAL BRAND BLUE CONVERSION CTA -->
+  <section class="section section-brand">
+    <div class="container" style="text-align: center; max-width: 820px;">
+      <span class="eyebrow eyebrow-dark">{SITE.tagline}</span>
+      <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: 14px;">
+        Ready to Reclaim Your Space Today?
+      </h2>
+      <p style="font-size: 1.08rem; color: rgba(255,255,255,0.9); margin: 0 0 28px;">
+        Book your free, zero-obligation on-site junk removal estimate anywhere within 25 miles of West Palm Beach. Same-day trucks ready to roll.
+      </p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="/contact/#quote-form" class="btn btn-white btn-lg">Get My Free Quote Online →</a>
+        <a href={SITE.phoneHref} class="btn btn-outline-white btn-lg">Call {SITE.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const corridorTabs = document.querySelectorAll('.corridor-tab');
+    const cityPills = document.querySelectorAll('#home-city-grid .city-pill');
+    corridorTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const chosen = tab.getAttribute('data-corridor');
+        corridorTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        cityPills.forEach((pill) => {
+          const match = chosen === 'all' || pill.getAttribute('data-city-corridor') === chosen;
+          pill.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

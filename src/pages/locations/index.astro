@@ -1,0 +1,145 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { SITE } from '@/config/site';
+import { LOCATIONS, CORRIDORS, getLocationsByCorridor } from '@/data/locations';
+import { buildLocalBusinessEntity, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+
+const faqs = [
+  {
+    question: 'How far from West Palm Beach does Safebound Junk Removal travel?',
+    answer:
+      'Safebound Junk Removal serves every incorporated municipality and unincorporated community within a full 25-mile radius of Downtown West Palm Beach—stretching north to Tequesta and Hobe Sound, west to Wellington, Loxahatchee Groves, and Westlake, and south through Delray Beach, Highland Beach, and Boca Raton.',
+  },
+  {
+    question: 'Do you charge extra travel fees for cities like Jupiter, Wellington, or Boca Raton?',
+    answer:
+      'No. All 38 cities within our 25-mile West Palm Beach service zone qualify for the exact same transparent truck-volume pricing starting at $109 with zero mileage surcharges or bridge tolls.',
+  },
+  {
+    question: 'Are your crews familiar with strict HOA and barrier-island condo rules?',
+    answer:
+      'Yes. We haul daily across gated communities in Palm Beach Gardens, Wellington, Atlantis, and Boca Raton as well as A1A high-rise condominiums in Palm Beach, Singer Island, South Palm Beach, and Highland Beach—providing advance COI paperwork and elevator padding.',
+  },
+  {
+    question: 'How quickly can a truck reach my Palm Beach County neighborhood?',
+    answer:
+      'Because our trucks dispatch from 6051 Southern Blvd in West Palm Beach right off I-95 and the Florida Turnpike, drive times range from 5 to 35 minutes across all 38 service cities with same-day availability most days.',
+  },
+];
+
+const schemaGraph = [
+  buildLocalBusinessEntity(LOCATIONS.map((l) => l.city)),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Service Areas', url: '/locations/' },
+  ]),
+  buildFaqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Palm Beach Junk Removal Service Areas | 38 Cities Served"
+  description="Safebound Junk Removal serves West Palm Beach and all 38 cities within 25 miles—from Jupiter & Hobe Sound to Wellington, Delray Beach & Boca Raton."
+  canonicalPath="/locations/"
+  ogImage="/images/hero-safebound-crew.webp"
+  schemaGraph={schemaGraph}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Service Areas</li>
+        </ol>
+      </nav>
+      <span class="eyebrow eyebrow-dark">25-Mile West Palm Beach Radius • 38 Dedicated Local Pages</span>
+      <h1>Palm Beach County Junk Removal Service Areas</h1>
+      <p class="lead">
+        Dispatched directly from our West Palm Beach headquarters at {SITE.address.street} with zero travel surcharges across all 38 cities, towns, villages, and barrier-island enclaves within 25 miles.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 960px; margin: 0 auto 32px;">
+        <AeoAnswerBox
+          label="25-Mile Coverage — Quick Answer"
+          answer="Safebound Junk Removal dispatches same-day and next-day trucks to all 38 municipalities and communities within 25 miles of West Palm Beach, Florida—covering Central Palm Beach, North County (Palm Beach Gardens to Hobe Sound), Western Equestrian communities (Royal Palm Beach, Wellington, Loxahatchee, Westlake), and South Coastal cities (Lake Worth Beach through Boca Raton)."
+        />
+
+        <div style="margin-top: 20px;">
+          <label class="form-label" for="city-filter-input">Instant City or ZIP Code Finder</label>
+          <input
+            type="search"
+            id="city-filter-input"
+            class="form-control"
+            placeholder="Type your city or 5-digit ZIP (e.g. Jupiter, 33414, Boca Raton, Palm Beach)..."
+          />
+        </div>
+      </div>
+
+      {CORRIDORS.map((corridor) => {
+        const list = getLocationsByCorridor(corridor);
+        return (
+          <div class="corridor-block" style="margin-bottom: 42px;">
+            <h2 style="font-size: 1.55rem; margin-bottom: 16px; border-bottom: 2px solid var(--sb-blue); padding-bottom: 8px;">
+              {corridor} ({list.length} Communities)
+            </h2>
+            <div class="city-pill-grid">
+              {list.map((loc) => (
+                <a
+                  href={`/locations/${loc.slug}/`}
+                  class="city-pill loc-search-item"
+                  data-search={`${loc.city.toLowerCase()} ${loc.zips.join(' ')} ${loc.corridor.toLowerCase()}`}
+                >
+                  <span>{loc.city}, FL</span>
+                  <span class="dist">{loc.distanceMiles === 0 ? 'HQ' : `${loc.distanceMiles} mi`}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container prose" style="max-width: 940px;">
+      <h2>Local Knowledge Across Every Palm Beach County Corridor</h2>
+      <p>
+        Junk removal in South Florida is never one-size-fits-all. A high-rise condo cleanout along South Ocean Boulevard in <a href="/locations/palm-beach/">Palm Beach</a> or <a href="/locations/highland-beach/">Highland Beach</a> requires advance freight elevator reservations, protective Masonite floor coverings, and a compliant Certificate of Insurance. Meanwhile, clearing an equestrian barn or five-acre property in <a href="/locations/wellington/">Wellington</a> or <a href="/locations/loxahatchee-groves/">Loxahatchee Groves</a> calls for heavy-duty high-capacity trucks capable of navigating private shell-rock lanes and hauling dense storm timber, fencing, and equipment.
+      </p>
+      <p>
+        Because Safebound operates directly out of central West Palm Beach right near Southern Boulevard, I-95, and the Florida Turnpike, our crews know the shortest route to every neighborhood AND the exact drop-off rules at every regional <strong>Solid Waste Authority of Palm Beach County (SWA)</strong> transfer station—including North County (Jupiter), West Central (Royal Palm Beach), North County Landfill (West Palm Beach), Central County (Lantana), and South County (Delray Beach). That local logistics mastery lets us pass real savings and same-day speed directly to you.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+        <a href="/contact/#quote-form" class="btn btn-primary" style="text-decoration: none;">Book Your Local Pickup →</a>
+        <a href="/services/" class="btn btn-outline" style="text-decoration: none;">View All 12 Services</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    title="Palm Beach Service Area FAQs"
+    subtitle="Answers about our 25-mile service radius, travel fees, and HOA/condo logistics."
+    faqs={faqs}
+  />
+
+  <script is:inline>
+    const searchInput = document.getElementById('city-filter-input');
+    const items = document.querySelectorAll('.loc-search-item');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        items.forEach((el) => {
+          const hay = el.getAttribute('data-search') || '';
+          el.style.display = !q || hay.includes(q) ? 'flex' : 'none';
+        });
+      });
+    }
+  </script>
+</BaseLayout>

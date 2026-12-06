@@ -1,0 +1,41 @@
+# Safebound Junk Removal — Robots & AI Crawler Policy
+# Optimized for Google Search, Bing Webmaster Tools, Ahrefs, Semrush, and AI Answer Engines
+
+User-agent: *
+Allow: /
+Disallow: /404/
+
+# Explicitly welcome AI Search, Answer Engines & Generative Crawlers (AEO / AIO / GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemaps & LLM Discovery
+Sitemap: https://www.safeboundjunkremoval.com/sitemap-index.xml
+Host: https://www.safeboundjunkremoval.com

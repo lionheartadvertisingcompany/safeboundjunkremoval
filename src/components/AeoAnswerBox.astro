@@ -1,0 +1,13 @@
+---
+export interface Props {
+  label?: string;
+  answer: string;
+}
+
+const { label = 'Quick Answer', answer } = Astro.props;
+---
+
+<div class="aeo-answer-box">
+  <span class="aeo-answer-label">{label}</span>
+  <p>{answer}</p>
+</div>

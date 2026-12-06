@@ -1,0 +1,327 @@
+---
+import '@/styles/global.css';
+import { SITE } from '@/config/site';
+import { SERVICES } from '@/data/services';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  geoPlacename?: string;
+  geoPosition?: string;
+  schemaGraph?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/hero-safebound-crew.webp',
+  ogType = 'website',
+  noindex = false,
+  geoPlacename = 'West Palm Beach, Florida',
+  geoPosition = `${SITE.geo.downtownWpbLat};${SITE.geo.downtownWpbLng}`,
+  schemaGraph = [],
+} = Astro.props;
+
+const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${SITE.domain}${normalizedPath}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+const currentPath = Astro.url.pathname;
+
+const jsonLdPayload = schemaGraph.length > 0
+  ? JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph })
+  : null;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content={SITE.colors.brandBlue} />
+
+    <!-- Local Geo Signals for Bing, Google & Local AI Engines -->
+    <meta name="geo.region" content="US-FL" />
+    <meta name="geo.placename" content={geoPlacename} />
+    <meta name="geo.position" content={geoPosition} />
+    <meta name="ICBM" content={geoPosition.replace(';', ', ')} />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Fast Google Fonts with display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLdPayload && <script type="application/ld+json" set:html={jsonLdPayload} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Authority & Urgency Bar -->
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <div class="top-strip-items">
+          <span class="top-strip-item">
+            <span class="top-strip-accent">★ {SITE.stats.ratingValue}/5</span> ({SITE.stats.reviewCount}+ Palm Beach Reviews)
+          </span>
+          <span class="top-strip-item">Same-Day &amp; Next-Day Hauling Within 25 Miles of West Palm Beach</span>
+          <span class="top-strip-item">{SITE.hours.display}</span>
+        </div>
+        <div class="top-strip-items">
+          <span class="top-strip-item"><strong class="top-strip-accent">{SITE.tagline}</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Pure-White Conversion Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-link" aria-label={`${SITE.name} — Home`}>
+          <img
+            src={SITE.logo.webp}
+            alt={SITE.logo.alt}
+            width="115"
+            height="70"
+            class="brand-logo-img"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <div class="nav-dropdown">
+            <a
+              href="/services/"
+              class="nav-link"
+              aria-current={currentPath.startsWith('/services/') ? 'page' : undefined}
+            >
+              Services ▾
+            </a>
+            <div class="nav-dropdown-menu wide" role="menu">
+              {SERVICES.map((svc) => (
+                <a href={`/services/${svc.slug}/`} role="menuitem">{svc.shortTitle}</a>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href="/locations/"
+            class="nav-link"
+            aria-current={currentPath.startsWith('/locations/') ? 'page' : undefined}
+          >
+            Service Areas (38 Cities)
+          </a>
+
+          <a
+            href="/pricing/"
+            class="nav-link"
+            aria-current={currentPath === '/pricing/' ? 'page' : undefined}
+          >
+            Pricing
+          </a>
+
+          <a
+            href="/blog/"
+            class="nav-link"
+            aria-current={currentPath.startsWith('/blog/') ? 'page' : undefined}
+          >
+            Blog
+          </a>
+
+          <a
+            href="/about/"
+            class="nav-link"
+            aria-current={currentPath === '/about/' ? 'page' : undefined}
+          >
+            About
+          </a>
+
+          <a
+            href="/contact/"
+            class="nav-link"
+            aria-current={currentPath === '/contact/' ? 'page' : undefined}
+          >
+            Contact
+          </a>
+        </nav>
+
+        <div class="header-cta">
+          <a href={SITE.phoneHref} class="header-phone" aria-label={`Call ${SITE.name} at ${SITE.phoneDisplay}`}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            {SITE.phoneDisplay}
+          </a>
+          <a href="/contact/#quote-form" class="btn btn-primary btn-sm">Get Free Quote</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+        <a href="/">Home</a>
+        <a href="/services/">All 12 Junk Removal Services</a>
+        <a href="/locations/">Service Areas (38 Palm Beach Cities)</a>
+        <a href="/pricing/">Transparent Volume Pricing</a>
+        <a href="/blog/">Palm Beach Junk Removal Blog</a>
+        <a href="/about/">About Safebound</a>
+        <a href="/contact/">Contact &amp; Free Quote</a>
+        <div class="mobile-drawer-actions">
+          <a href={SITE.phoneHref} class="btn btn-outline btn-block">Call {SITE.phoneDisplay}</a>
+          <a href="/contact/#quote-form" class="btn btn-primary btn-block">Book Free On-Site Estimate</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Obsidian Black & Safebound Blue Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="footer-logo-badge" aria-label={`${SITE.name} Home`}>
+              <img
+                src={SITE.logo.webp}
+                alt={SITE.logo.alt}
+                width="89"
+                height="54"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p style="margin: 0 0 14px; font-size: 0.92rem;">
+              Licensed, insured, full-service junk removal headquartered in West Palm Beach and serving every city within a 25-mile Palm Beach County radius. <strong>{SITE.tagline}</strong>
+            </p>
+            <p style="margin: 0 0 6px; font-size: 0.9rem;"><strong>Address:</strong> {SITE.address.full}</p>
+            <p style="margin: 0 0 6px; font-size: 0.9rem;">
+              <strong>Phone:</strong> <a href={SITE.phoneHref} style="color: #65B2F5; font-weight: 700;">{SITE.phoneDisplay}</a>
+            </p>
+            <p style="margin: 0 0 6px; font-size: 0.9rem;">
+              <strong>Email:</strong> <a href={`mailto:${SITE.email}`} style="color: #65B2F5;">{SITE.email}</a>
+            </p>
+            <p style="margin: 0; font-size: 0.88rem;"><strong>Hours:</strong> {SITE.hours.display}</p>
+          </div>
+
+          <div>
+            <h3>Core Services</h3>
+            <ul class="footer-links">
+              {SERVICES.slice(0, 6).map((svc) => (
+                <li><a href={`/services/${svc.slug}/`}>{svc.shortTitle}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>Specialty &amp; Commercial</h3>
+            <ul class="footer-links">
+              {SERVICES.slice(6, 12).map((svc) => (
+                <li><a href={`/services/${svc.slug}/`}>{svc.shortTitle}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>Top Service Areas</h3>
+            <ul class="footer-links">
+              <li><a href="/locations/west-palm-beach/">West Palm Beach, FL</a></li>
+              <li><a href="/locations/palm-beach/">Palm Beach, FL</a></li>
+              <li><a href="/locations/palm-beach-gardens/">Palm Beach Gardens, FL</a></li>
+              <li><a href="/locations/jupiter/">Jupiter, FL</a></li>
+              <li><a href="/locations/wellington/">Wellington, FL</a></li>
+              <li><a href="/locations/royal-palm-beach/">Royal Palm Beach, FL</a></li>
+              <li><a href="/locations/lake-worth-beach/">Lake Worth Beach, FL</a></li>
+              <li><a href="/locations/boynton-beach/">Boynton Beach, FL</a></li>
+              <li><a href="/locations/delray-beach/">Delray Beach, FL</a></li>
+              <li><a href="/locations/boca-raton/">Boca Raton, FL</a></li>
+              <li><a href="/locations/" style="color: #65B2F5; font-weight: 700;">View All 38 Cities →</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© {new Date().getFullYear()} {SITE.name}. All rights reserved. {SITE.tagline}</div>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="/pricing/">Pricing</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Free Quote</a>
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-of-service/">Terms of Service</a>
+            <a href="/sitemap-index.xml">Sitemap</a>
+            <a href="/llms.txt">LLMs.txt</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Conversion Bar -->
+    <div class="mobile-sticky-bar" role="region" aria-label="Quick Contact Actions">
+      <a href={SITE.phoneHref} class="btn btn-black btn-sm">Call {SITE.phoneDisplay}</a>
+      <a href="/contact/#quote-form" class="btn btn-primary btn-sm">Get Free Quote</a>
+    </div>
+
+    <script is:inline>
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', () => {
+          const open = drawer.classList.toggle('is-open');
+          toggleBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>
