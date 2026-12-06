@@ -4,6 +4,7 @@ export const SITE = {
   tagline: 'SAFE With Safebound™',
   domain: 'https://www.safeboundjunkremoval.com',
   email: 'quotes@safeboundjunkremoval.com',
+  formEndpoint: '', // Optional: paste Formspree, GoHighLevel, or Zapier webhook URL for live lead capture
   phoneDisplay: '(561) 510-7191',
   phoneHref: 'tel:+15615107191',
   phoneE164: '+1-561-510-7191',

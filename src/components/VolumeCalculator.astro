@@ -73,6 +73,7 @@ const tiers = [
         <button
           type="button"
           class={`calc-tier-btn ${idx === 2 ? 'active' : ''}`}
+          data-tier-id={tier.id}
           data-tier-percent={tier.percent}
           data-tier-label={tier.label}
           data-tier-price={tier.price}
@@ -101,7 +102,7 @@ const tiers = [
       <li>Final sweep-up &amp; donation drop-off receipt included</li>
     </ul>
     <div style="display: grid; gap: 10px;">
-      <a href="/contact/#quote-form" class="btn btn-primary btn-block">Book Free On-Site Estimate →</a>
+      <a href="/contact/?load=half#quote-form" id="calc-book-link" class="btn btn-primary btn-block">Book Free On-Site Estimate →</a>
       <a href={SITE.phoneHref} class="btn btn-outline-white btn-block btn-sm">Call {SITE.phoneDisplay} for Instant Quote</a>
     </div>
   </div>
@@ -114,6 +115,7 @@ const tiers = [
   const cubicEl = document.getElementById('calc-cubic');
   const priceEl = document.getElementById('calc-price');
   const exEl = document.getElementById('calc-examples');
+  const bookLink = document.getElementById('calc-book-link');
 
   calcButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -125,11 +127,13 @@ const tiers = [
       btn.setAttribute('aria-selected', 'true');
       const pct = btn.getAttribute('data-tier-percent');
       const label = btn.getAttribute('data-tier-label');
+      const tierId = btn.getAttribute('data-tier-id') || 'half';
       if (fillBar) fillBar.style.width = pct + '%';
       if (fillLabel) fillLabel.textContent = label + ' (' + pct + '%)';
       if (cubicEl) cubicEl.textContent = btn.getAttribute('data-tier-cubic');
       if (priceEl) priceEl.textContent = btn.getAttribute('data-tier-price');
       if (exEl) exEl.textContent = btn.getAttribute('data-tier-examples');
+      if (bookLink) bookLink.setAttribute('href', '/contact/?load=' + tierId + '#quote-form');
     });
   });
 </script>

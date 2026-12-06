@@ -313,7 +313,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 0;
+  padding: 8px 20px;
   flex-wrap: wrap;
 }
 
@@ -350,9 +350,9 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   min-height: var(--header-height);
-  padding: 8px 0;
+  padding: 8px 20px;
 }
 
 .brand-link {
@@ -395,7 +395,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 6px);
   left: 0;
   min-width: 280px;
   background: var(--sb-white);
@@ -407,6 +407,16 @@ h1, h2, h3, h4, h5, h6 {
   grid-template-columns: 1fr;
   gap: 2px;
   z-index: 120;
+}
+
+/* Invisible hover bridge so cursor transition from trigger to menu never drops focus */
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 12px;
 }
 
 .nav-dropdown-menu.wide {
@@ -484,19 +494,31 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
 }
 
-.mobile-drawer a {
-  display: block;
-  padding: 12px 0;
+.mobile-drawer > a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 4px;
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--sb-black);
   border-bottom: 1px solid var(--sb-border);
 }
 
+.mobile-drawer > a:hover {
+  color: var(--sb-blue);
+}
+
 .mobile-drawer-actions {
   display: grid;
   gap: 10px;
   margin-top: 16px;
+}
+
+.mobile-drawer-actions .btn {
+  min-height: 46px;
+  width: 100%;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -687,12 +709,133 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   font-family: var(--font-body);
   font-size: 0.94rem;
+  line-height: 1.25;
   color: var(--sb-black);
   background: var(--sb-white);
   border: 1.5px solid var(--sb-border-strong);
   border-radius: var(--radius-sm);
-  padding: 11px 13px;
+  padding: 10px 13px;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-control,
+.form-select {
+  min-height: 46px;
+}
+
+/* 2-Step Quote Funnel Progress & Photo Previews */
+.quote-step-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quote-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sb-muted);
+}
+
+.quote-step-pill span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sb-surface);
+  border: 1.5px solid var(--sb-border-strong);
+  color: var(--sb-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+}
+
+.quote-step-pill.is-active,
+.quote-step-pill.is-done {
+  color: var(--sb-blue);
+}
+
+.quote-step-pill.is-active span,
+.quote-step-pill.is-done span {
+  background: var(--sb-blue);
+  border-color: var(--sb-blue);
+  color: var(--sb-white);
+}
+
+.quote-step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--sb-border);
+}
+
+.sb-form-step {
+  display: none;
+}
+
+.sb-form-step.is-active {
+  display: block;
+}
+
+.sb-step-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--sb-blue-50);
+  border: 1px solid var(--sb-blue-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.sb-step-summary-bar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--sb-black);
+}
+
+.sb-step-summary-bar span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sb-blue);
+}
+
+.sb-back-link {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  min-height: 36px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sb-black);
+  cursor: pointer;
+}
+
+.sb-back-link:hover {
+  border-color: var(--sb-blue);
+  color: var(--sb-blue);
+}
+
+.sb-photo-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sb-photo-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--sb-blue-200);
 }
 
 .form-control:focus,
@@ -1583,6 +1726,127 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 -8px 24px rgba(9, 11, 14, 0.16);
 }
 
+/* Keyboard Focus Visibility (WCAG AA) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sb-blue-bright);
+  outline-offset: 2px;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sb-blue) 0%, var(--sb-blue-sky) 100%);
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* Interactive 25-Mile Palm Beach Coverage Map */
+.coverage-map-card {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 32px;
+  align-items: center;
+  background: var(--sb-white);
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.coverage-map-copy h3 {
+  font-size: 1.55rem;
+  margin-bottom: 10px;
+}
+
+.coverage-map-copy p {
+  margin: 0 0 18px;
+  color: var(--sb-muted);
+}
+
+.coverage-map-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--sb-ink);
+}
+
+.coverage-map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot.hq {
+  background: var(--sb-blue);
+  box-shadow: 0 0 0 4px rgba(6, 96, 170, 0.2);
+}
+
+.legend-dot.city {
+  background: var(--sb-black);
+}
+
+.legend-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px dashed var(--sb-blue);
+  flex-shrink: 0;
+}
+
+.coverage-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--sb-blue-200);
+}
+
+.map-pin-link {
+  cursor: pointer;
+}
+
+.map-pin-link:hover circle {
+  fill: var(--sb-blue-bright);
+}
+
+.map-pin-link:hover text {
+  fill: var(--sb-blue);
+  text-decoration: underline;
+}
+
+/* Guarantee 44px+ Tap Targets (WCAG 2.5.8 & Google Mobile Usability) */
+.btn-sm,
+.calc-tier-btn,
+.corridor-tab {
+  min-height: 44px;
+}
+
+.mobile-sticky-bar .btn {
+  min-height: 46px;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1596,7 +1860,8 @@ h1, h2, h3, h4, h5, h6 {
   .hero-grid,
   .calculator-shell,
   .split-grid,
-  .content-layout {
+  .content-layout,
+  .coverage-map-card {
     grid-template-columns: 1fr;
   }
   .sticky-sidebar {
@@ -1615,9 +1880,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 720px) {
-  body {
-    padding-bottom: 72px;
-  }
   .top-strip {
     display: none;
   }
@@ -1660,8 +1922,12 @@ h1, h2, h3, h4, h5, h6 {
     padding: 10px 4px;
     font-size: 0.78rem;
   }
-  .calculator-shell {
+  .calculator-shell,
+  .coverage-map-card {
     padding: 20px 16px;
+  }
+  .site-footer {
+    padding-bottom: 96px;
   }
   .mobile-sticky-bar {
     display: grid;

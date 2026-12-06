@@ -1,0 +1,27 @@
+{
+  "name": "Safebound Junk Removal — West Palm Beach",
+  "short_name": "Safebound Junk",
+  "description": "Same-day full-service junk removal in West Palm Beach and all 38 cities within 25 miles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0660AA",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

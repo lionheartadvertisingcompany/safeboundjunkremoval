@@ -14,8 +14,8 @@ export interface Props {
 
 const {
   idPrefix = 'hero',
-  heading = 'Get Your Free Junk Removal Quote',
-  subheading = 'Tell us what needs to go and get an upfront estimate fast.',
+  heading = 'Get Your Free Junk Quote',
+  subheading = 'Pick your service and ZIP to lock in upfront pricing.',
   defaultService = '',
   defaultCity = '',
   defaultZip = '',
@@ -32,114 +32,150 @@ const {
     <span class="quote-pill-badge">Same-Day Slots</span>
   </div>
 
-  <form class="sb-quote-form" data-form-id={idPrefix} novalidate>
-    <div class="form-group">
-      <label class="form-label" for={`${idPrefix}-service`}>What Junk Removal Service Do You Need? *</label>
-      <select class="form-select" id={`${idPrefix}-service`} name="service" required>
-        <option value="" selected={!defaultService}>Select a junk removal service…</option>
-        {SERVICES.map((svc) => (
-          <option value={svc.shortTitle} selected={defaultService === svc.slug || defaultService === svc.shortTitle}>
-            {svc.shortTitle} ({svc.startingPrice}+)
-          </option>
-        ))}
-        <option value="Mixed Household Junk & Multi-Item Haul">Mixed Household Junk &amp; Multi-Item Haul ($109+)</option>
-        <option value="Move + Junk Removal Bundle">Move + Junk Removal Bundle (Ask for Bundle Savings)</option>
-      </select>
-    </div>
+  <!-- 2-Step Guided Funnel Progress Indicator -->
+  <div class="quote-step-bar" aria-label="Quote form progress">
+    <div class="quote-step-pill is-active" data-step-ind="1"><span>1</span> Load &amp; ZIP</div>
+    <div class="quote-step-line" aria-hidden="true"></div>
+    <div class="quote-step-pill" data-step-ind="2"><span>2</span> Contact &amp; Photos</div>
+  </div>
 
-    <div class="form-group">
-      <span class="form-label">Estimated Truck Load Size</span>
-      <div class="load-chip-group" role="radiogroup" aria-label="Estimated Truck Load Size">
-        <div class="load-chip">
-          <input type="radio" id={`${idPrefix}-load-min`} name="loadSize" value="Single / Min ($109–$189)" checked />
-          <label for={`${idPrefix}-load-min`}>1–3 Items<small>$109–$189</small></label>
-        </div>
-        <div class="load-chip">
-          <input type="radio" id={`${idPrefix}-load-qtr`} name="loadSize" value="1/4 Truck ($249–$319)" />
-          <label for={`${idPrefix}-load-qtr`}>¼ Truck<small>$249–$319</small></label>
-        </div>
-        <div class="load-chip">
-          <input type="radio" id={`${idPrefix}-load-half`} name="loadSize" value="1/2 Truck ($419–$499)" />
-          <label for={`${idPrefix}-load-half`}>½ Truck<small>$419–$499</small></label>
-        </div>
-        <div class="load-chip">
-          <input type="radio" id={`${idPrefix}-load-full`} name="loadSize" value="Full Truck ($699–$799)" />
-          <label for={`${idPrefix}-load-full`}>Full Load<small>$699–$799</small></label>
-        </div>
-      </div>
-    </div>
-
-    <div class="form-grid">
+  <form
+    class="sb-quote-form"
+    data-form-id={idPrefix}
+    data-endpoint={SITE.formEndpoint}
+    novalidate
+  >
+    <!-- STEP 1: FITS 100% ABOVE THE FOLD -->
+    <div class="sb-form-step is-active" data-step-panel="1">
       <div class="form-group">
-        <label class="form-label" for={`${idPrefix}-zip`}>Property ZIP Code *</label>
-        <input
-          type="text"
-          inputmode="numeric"
-          maxlength="5"
-          class="form-control sb-zip-input"
-          id={`${idPrefix}-zip`}
-          name="zip"
-          placeholder="e.g. 33401"
-          value={defaultZip}
-          required
-        />
-        <div class="zip-status" aria-live="polite">
-          {defaultCity ? `✓ Active dispatch in ${defaultCity}, FL` : ''}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for={`${idPrefix}-timing`}>Preferred Pickup Window</label>
-        <select class="form-select" id={`${idPrefix}-timing`} name="timing">
-          <option value="Today (Same-Day Priority)">Today (Same-Day Priority)</option>
-          <option value="Tomorrow Morning (8 AM – 12 PM)">Tomorrow Morning (8 AM – 12 PM)</option>
-          <option value="Tomorrow Afternoon (12 PM – 5 PM)">Tomorrow Afternoon (12 PM – 5 PM)</option>
-          <option value="Within 2–4 Days">Within 2–4 Days</option>
-          <option value="Flexible / Just Need Pricing">Flexible / Just Need Pricing</option>
+        <label class="form-label" for={`${idPrefix}-service`}>Junk Removal Service *</label>
+        <select class="form-select" id={`${idPrefix}-service`} name="service" required>
+          <option value="" selected={!defaultService}>Select a junk removal service…</option>
+          {SERVICES.map((svc) => (
+            <option value={svc.shortTitle} selected={defaultService === svc.slug || defaultService === svc.shortTitle}>
+              {svc.shortTitle} ({svc.startingPrice}+)
+            </option>
+          ))}
+          <option value="Mixed Household Junk & Multi-Item Haul">Mixed Household Junk ($109+)</option>
+          <option value="Move + Junk Removal Bundle">Move + Junk Removal Bundle</option>
         </select>
       </div>
-    </div>
 
-    <div class="form-grid">
       <div class="form-group">
-        <label class="form-label" for={`${idPrefix}-name`}>Your Full Name *</label>
-        <input type="text" class="form-control" id={`${idPrefix}-name`} name="name" placeholder="Jane Doe" required />
+        <span class="form-label">Estimated Truck Load Size</span>
+        <div class="load-chip-group" role="radiogroup" aria-label="Estimated Truck Load Size">
+          <div class="load-chip">
+            <input type="radio" id={`${idPrefix}-load-min`} name="loadSize" data-load-key="min" value="1–3 Items ($109–$189)" checked />
+            <label for={`${idPrefix}-load-min`}>1–3 Items<small>$109–$189</small></label>
+          </div>
+          <div class="load-chip">
+            <input type="radio" id={`${idPrefix}-load-qtr`} name="loadSize" data-load-key="quarter" value="1/4 Truck ($249–$319)" />
+            <label for={`${idPrefix}-load-qtr`}>¼ Truck<small>$249–$319</small></label>
+          </div>
+          <div class="load-chip">
+            <input type="radio" id={`${idPrefix}-load-half`} name="loadSize" data-load-key="half" value="1/2 Truck ($419–$499)" />
+            <label for={`${idPrefix}-load-half`}>½ Truck<small>$419–$499</small></label>
+          </div>
+          <div class="load-chip">
+            <input type="radio" id={`${idPrefix}-load-full`} name="loadSize" data-load-key="full" value="Full Truck ($699–$799)" />
+            <label for={`${idPrefix}-load-full`}>Full Load<small>$699–$799</small></label>
+          </div>
+        </div>
       </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for={`${idPrefix}-zip`}>Property ZIP Code *</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="5"
+            class="form-control sb-zip-input"
+            id={`${idPrefix}-zip`}
+            name="zip"
+            placeholder="e.g. 33401"
+            value={defaultZip}
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for={`${idPrefix}-timing`}>Pickup Window</label>
+          <select class="form-select" id={`${idPrefix}-timing`} name="timing">
+            <option value="Today (Same-Day)">Today (Same-Day)</option>
+            <option value="Tomorrow Morning">Tomorrow Morning</option>
+            <option value="Tomorrow Afternoon">Tomorrow Afternoon</option>
+            <option value="Within 2–4 Days">Within 2–4 Days</option>
+            <option value="Flexible / Quote Only">Flexible / Quote Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="zip-status" aria-live="polite" style="margin: -4px 0 12px;">
+        {defaultCity ? `✓ Active dispatch in ${defaultCity}, FL` : ''}
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg sb-next-step">
+        See My Estimate &amp; Continue →
+      </button>
+
+      <p class="form-footer-note">
+        No credit card required. Firm price before we lift. Call <a href={SITE.phoneHref}><strong>{SITE.phoneDisplay}</strong></a>.
+      </p>
+    </div>
+
+    <!-- STEP 2: CONTACT DETAILS, OPTIONAL NOTES & LIVE PHOTO THUMBNAILS -->
+    <div class="sb-form-step" data-step-panel="2">
+      <div class="sb-step-summary-bar">
+        <div>
+          <strong class="sb-summary-service">Selected Service</strong>
+          <span class="sb-summary-meta">Load &amp; ZIP</span>
+        </div>
+        <button type="button" class="sb-back-link">← Edit</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for={`${idPrefix}-name`}>Full Name *</label>
+          <input type="text" class="form-control" id={`${idPrefix}-name`} name="name" placeholder="Jane Doe" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for={`${idPrefix}-phone`}>Mobile Phone *</label>
+          <input type="tel" class="form-control" id={`${idPrefix}-phone`} name="phone" placeholder="(561) 555-0199" autocomplete="tel" required />
+        </div>
+      </div>
+
       <div class="form-group">
-        <label class="form-label" for={`${idPrefix}-phone`}>Mobile Phone (For Text Quote) *</label>
-        <input type="tel" class="form-control" id={`${idPrefix}-phone`} name="phone" placeholder="(561) 555-0199" required />
+        <label class="form-label" for={`${idPrefix}-email`}>Email Address *</label>
+        <input type="email" class="form-control" id={`${idPrefix}-email`} name="email" placeholder="you@example.com" autocomplete="email" required />
       </div>
+
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-items`}>Items &amp; Access Notes (Optional)</label>
+        <textarea
+          class="form-textarea"
+          id={`${idPrefix}-items`}
+          name="items"
+          rows={2}
+          placeholder="Example: 1 sectional sofa, garage boxes, condo freight elevator or gate code..."
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for={`${idPrefix}-photos`}>Attach Photos for Faster Quoting (Optional)</label>
+        <input type="file" class="form-control sb-photo-input" id={`${idPrefix}-photos`} name="photos" accept="image/*" multiple />
+        <div class="zip-status sb-photo-status"></div>
+        <div class="sb-photo-thumbs" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg">
+        Lock In My Free Estimate →
+      </button>
+
+      <p class="form-footer-note">
+        Our West Palm Beach desk texts or calls back within 15 minutes during open hours.
+      </p>
     </div>
-
-    <div class="form-group">
-      <label class="form-label" for={`${idPrefix}-email`}>Email Address *</label>
-      <input type="email" class="form-control" id={`${idPrefix}-email`} name="email" placeholder="you@example.com" required />
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for={`${idPrefix}-items`}>Tell Us About Your Items &amp; Access (Stairs, Gate/HOA, Condo Elevator)</label>
-      <textarea
-        class="form-textarea"
-        id={`${idPrefix}-items`}
-        name="items"
-        rows={compact ? 2 : 3}
-        placeholder="Example: 1 sectional sofa, 2 queen mattresses, garage boxes in a 2nd-floor condo with service elevator..."
-      ></textarea>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label" for={`${idPrefix}-photos`}>Optional: Attach Photos for Faster Photo-Quote Accuracy</label>
-      <input type="file" class="form-control sb-photo-input" id={`${idPrefix}-photos`} name="photos" accept="image/*" multiple />
-      <div class="zip-status sb-photo-status"></div>
-    </div>
-
-    <button type="submit" class="btn btn-primary btn-block btn-lg">
-      Lock In My Free Estimate →
-    </button>
-
-    <p class="form-footer-note">
-      No credit card required. Firm all-inclusive price before we lift a single item. Or call <a href={SITE.phoneHref}><strong>{SITE.phoneDisplay}</strong></a>.
-    </p>
   </form>
 
   <div class="form-success-box" role="status" aria-live="polite">
@@ -176,13 +212,48 @@ const {
       '33483': 'Delray Beach / Gulf Stream', '33484': 'Delray Beach', '33486': 'Boca Raton', '33487': 'Highland Beach / Boca Raton'
     };
 
+    // Pre-select load tier or service from URL query params (e.g. ?load=full from Volume Calculator)
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLoad = urlParams.get('load');
+    const paramService = urlParams.get('service');
+
     document.querySelectorAll('.sb-quote-form').forEach((form) => {
+      const card = form.closest('.quote-card');
+      const step1 = form.querySelector('[data-step-panel="1"]');
+      const step2 = form.querySelector('[data-step-panel="2"]');
+      const ind1 = card.querySelector('[data-step-ind="1"]');
+      const ind2 = card.querySelector('[data-step-ind="2"]');
+      const nextBtn = form.querySelector('.sb-next-step');
+      const backBtn = form.querySelector('.sb-back-link');
+      const serviceSelect = form.querySelector('select[name="service"]');
       const zipInput = form.querySelector('.sb-zip-input');
       const zipStatus = form.querySelector('.zip-status');
       const photoInput = form.querySelector('.sb-photo-input');
       const photoStatus = form.querySelector('.sb-photo-status');
-      const card = form.closest('.quote-card');
+      const photoThumbs = form.querySelector('.sb-photo-thumbs');
       const successBox = card.querySelector('.form-success-box');
+
+      if (paramLoad) {
+        const mapped = paramLoad === 'threeq' ? 'full' : paramLoad;
+        const radio = form.querySelector('input[data-load-key="' + mapped + '"]');
+        if (radio) radio.checked = true;
+      }
+      if (paramService && serviceSelect) {
+        for (const opt of serviceSelect.options) {
+          if (opt.value.toLowerCase().includes(paramService.toLowerCase())) {
+            opt.selected = true;
+            break;
+          }
+        }
+      }
+
+      const goStep = (num) => {
+        step1.classList.toggle('is-active', num === 1);
+        step2.classList.toggle('is-active', num === 2);
+        ind1.classList.toggle('is-active', num === 1);
+        ind1.classList.toggle('is-done', num === 2);
+        ind2.classList.toggle('is-active', num === 2);
+      };
 
       if (zipInput && zipStatus) {
         zipInput.addEventListener('input', () => {
@@ -202,15 +273,55 @@ const {
         });
       }
 
-      if (photoInput && photoStatus) {
-        photoInput.addEventListener('change', () => {
-          const count = photoInput.files ? photoInput.files.length : 0;
-          photoStatus.textContent = count > 0 ? '✓ ' + count + ' photo' + (count > 1 ? 's' : '') + ' attached for precision quoting.' : '';
-          photoStatus.className = 'zip-status valid';
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (!serviceSelect.value) {
+            serviceSelect.reportValidity();
+            serviceSelect.focus();
+            return;
+          }
+          if (!zipInput.value || zipInput.value.trim().length < 5) {
+            zipInput.setCustomValidity('Please enter a 5-digit Florida ZIP code.');
+            zipInput.reportValidity();
+            zipInput.setCustomValidity('');
+            zipInput.focus();
+            return;
+          }
+          const chosenLoad = form.querySelector('input[name="loadSize"]:checked')?.value || '1–3 Items ($109–$189)';
+          const zipVal = zipInput.value.trim();
+          const cityTag = PBC_ZIPS[zipVal] ? PBC_ZIPS[zipVal] + ' (' + zipVal + ')' : 'ZIP ' + zipVal;
+          form.querySelector('.sb-summary-service').textContent = serviceSelect.value;
+          form.querySelector('.sb-summary-meta').textContent = chosenLoad + ' • ' + cityTag;
+          goStep(2);
+          const nameEl = form.querySelector('input[name="name"]');
+          if (nameEl) nameEl.focus();
         });
       }
 
-      form.addEventListener('submit', (e) => {
+      if (backBtn) {
+        backBtn.addEventListener('click', () => goStep(1));
+      }
+
+      if (photoInput && photoStatus) {
+        photoInput.addEventListener('change', () => {
+          const files = photoInput.files ? Array.from(photoInput.files).slice(0, 4) : [];
+          photoStatus.textContent = files.length > 0 ? '✓ ' + files.length + ' photo' + (files.length > 1 ? 's' : '') + ' attached for precision quoting.' : '';
+          photoStatus.className = 'zip-status valid';
+          if (photoThumbs) {
+            photoThumbs.innerHTML = '';
+            files.forEach((file) => {
+              const img = document.createElement('img');
+              img.src = URL.createObjectURL(file);
+              img.alt = file.name;
+              img.className = 'sb-photo-thumb';
+              img.onload = () => URL.revokeObjectURL(img.src);
+              photoThumbs.appendChild(img);
+            });
+          }
+        });
+      }
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const data = new FormData(form);
         const service = String(data.get('service') || '').trim();
@@ -218,12 +329,26 @@ const {
         const name = String(data.get('name') || '').trim();
         const phone = String(data.get('phone') || '').trim();
         const email = String(data.get('email') || '').trim();
-        const loadSize = String(data.get('loadSize') || 'Single / Min ($109–$189)');
-        const timing = String(data.get('timing') || 'Next Available');
+        const loadSize = String(data.get('loadSize') || '1–3 Items ($109–$189)');
+        const timing = String(data.get('timing') || 'Today (Same-Day)');
 
-        if (!service || zip.length < 5 || !name || !phone || !email) {
+        if (!service || zip.length < 5) {
+          goStep(1);
           form.reportValidity();
           return;
+        }
+        if (!name || !phone || !email) {
+          form.reportValidity();
+          return;
+        }
+
+        const endpoint = form.getAttribute('data-endpoint') || '';
+        if (endpoint) {
+          try {
+            await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          } catch (_) {
+            // Non-blocking fallback to instant confirmation & phone dispatch
+          }
         }
 
         const ref = 'SB-' + Math.floor(100000 + Math.random() * 900000);
@@ -231,8 +356,10 @@ const {
         card.querySelector('.sb-ref-id').textContent = ref;
         card.querySelector('.sb-success-summary').textContent =
           'Thank you, ' + name + '! We logged your ' + service + ' request (' + loadSize + ') for ' + cityLabel +
-          ' with preferred timing "' + timing + '". We will text/call ' + phone + ' shortly.';
+          ' with preferred timing "' + timing + '". We will text or call ' + phone + ' shortly.';
         form.style.display = 'none';
+        const bar = card.querySelector('.quote-step-bar');
+        if (bar) bar.style.display = 'none';
         successBox.classList.add('is-visible');
       });
 
@@ -240,7 +367,12 @@ const {
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           form.reset();
+          if (photoThumbs) photoThumbs.innerHTML = '';
+          if (photoStatus) photoStatus.textContent = '';
           form.style.display = 'block';
+          const bar = card.querySelector('.quote-step-bar');
+          if (bar) bar.style.display = 'flex';
+          goStep(1);
           successBox.classList.remove('is-visible');
         });
       }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import CoverageMap from '@/components/CoverageMap.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import { SITE } from '@/config/site';
 import { LOCATIONS, CORRIDORS, getLocationsByCorridor } from '@/data/locations';
@@ -70,8 +71,12 @@ const schemaGraph = [
           label="25-Mile Coverage at a Glance"
           answer="Safebound Junk Removal sends same-day and next-day trucks to all 38 cities and towns within 25 miles of West Palm Beach, Florida. We cover Central Palm Beach, North County (Palm Beach Gardens to Hobe Sound), Western Equestrian towns (Royal Palm Beach, Wellington, Loxahatchee, Westlake), and South Coastal cities (Lake Worth Beach through Boca Raton)."
         />
+      </div>
 
-        <div style="margin-top: 20px;">
+      <CoverageMap />
+
+      <div style="max-width: 960px; margin: 0 auto 32px;">
+        <div>
           <label class="form-label" for="city-filter-input">Instant City or ZIP Code Finder</label>
           <input
             type="search"

@@ -6,6 +6,7 @@ import FaqSection from '@/components/FaqSection.astro';
 import { SITE } from '@/config/site';
 import { SERVICES, getServicesBySlugs } from '@/data/services';
 import { getLocationsBySlugs } from '@/data/locations';
+import { BLOG_POSTS } from '@/data/blog';
 import {
   buildLocalBusinessEntity,
   buildBreadcrumbSchema,
@@ -31,6 +32,7 @@ interface Props {
 const { service } = Astro.props;
 const relatedServices = getServicesBySlugs(service.relatedServiceSlugs);
 const featuredCities = getLocationsBySlugs(service.featuredCitySlugs);
+const relatedGuides = BLOG_POSTS.filter((p) => p.relatedServiceSlugs.includes(service.slug)).slice(0, 3);
 const canonicalPath = `/services/${service.slug}/`;
 const svcImgMeta = getGeoImageMeta(service.image);
 
@@ -198,6 +200,21 @@ const schemaGraph = [
             <li><strong>72% Recycled / Donated:</strong> Local SWA &amp; ReStore drop-offs</li>
           </ul>
         </div>
+
+        {relatedGuides.length > 0 && (
+          <div class="step-card" style="padding: 20px;">
+            <h3 style="margin-bottom: 10px;">Helpful Palm Beach Guides</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 0.9rem;">
+              {relatedGuides.map((g) => (
+                <li>
+                  <a href={`/blog/${g.slug}/`} style="font-weight: 700; display: block;">
+                    {g.title} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </aside>
     </div>
   </section>

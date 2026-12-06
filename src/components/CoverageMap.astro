@@ -1,0 +1,102 @@
+---
+import { SITE } from '@/config/site';
+
+const pins = [
+  { slug: 'jupiter', name: 'Jupiter', x: 274, y: 66, dist: '15.3 mi', anchor: 'end' },
+  { slug: 'palm-beach-gardens', name: 'Palm Beach Gardens', x: 248, y: 120, dist: '9.1 mi', anchor: 'end' },
+  { slug: 'riviera-beach', name: 'Riviera Beach', x: 298, y: 158, dist: '4.2 mi', anchor: 'start' },
+  { slug: 'westlake', name: 'Westlake', x: 112, y: 156, dist: '15.9 mi', anchor: 'end' },
+  { slug: 'royal-palm-beach', name: 'Royal Palm Beach', x: 162, y: 200, dist: '10.9 mi', anchor: 'end' },
+  { slug: 'west-palm-beach', name: 'West Palm Beach (HQ)', x: 282, y: 206, dist: 'HQ', hq: true, anchor: 'end', dy: -12 },
+  { slug: 'palm-beach', name: 'Palm Beach', x: 322, y: 212, dist: '1.2 mi', anchor: 'start' },
+  { slug: 'wellington', name: 'Wellington', x: 142, y: 248, dist: '13.8 mi', anchor: 'end' },
+  { slug: 'lake-worth-beach', name: 'Lake Worth Beach', x: 294, y: 268, dist: '6.8 mi', anchor: 'end' },
+  { slug: 'boynton-beach', name: 'Boynton Beach', x: 286, y: 322, dist: '13.1 mi', anchor: 'end' },
+  { slug: 'delray-beach', name: 'Delray Beach', x: 278, y: 368, dist: '17.6 mi', anchor: 'end' },
+  { slug: 'boca-raton', name: 'Boca Raton', x: 254, y: 416, dist: '24.4 mi', anchor: 'end' },
+];
+---
+
+<div class="coverage-map-card">
+  <div class="coverage-map-copy">
+    <span class="eyebrow">25-Mile Geo-Dispatch Perimeter</span>
+    <h3>Live West Palm Beach Dispatch Radius</h3>
+    <p>
+      Our 18-cubic-yard dump trucks roll straight out of <strong>{SITE.address.full}</strong> along I-95, Florida's Turnpike, and A1A with zero mileage surcharges across all 38 Palm Beach County towns inside this 25-mile loop.
+    </p>
+    <ul class="coverage-map-legend">
+      <li><span class="legend-dot hq"></span> <strong>West Palm Beach HQ:</strong> 6051 Southern Blvd (26.6806° N, 80.1384° W)</li>
+      <li><span class="legend-dot city"></span> <strong>Clickable City Pins:</strong> Jump straight to local rules, ZIPs &amp; drive times</li>
+      <li><span class="legend-ring"></span> <strong>25-Mile Radius:</strong> Jupiter &amp; Hobe Sound north to Boca Raton south, west to Wellington &amp; Westlake</li>
+    </ul>
+  </div>
+
+  <div class="coverage-map-visual">
+    <svg
+      viewBox="0 0 460 460"
+      role="img"
+      aria-label="Interactive 25-mile West Palm Beach junk removal coverage map showing Palm Beach County cities from Jupiter to Boca Raton and Wellington"
+      class="coverage-svg"
+    >
+      <defs>
+        <radialGradient id="sbRadiusGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0660AA" stop-opacity="0.22" />
+          <stop offset="75%" stop-color="#0660AA" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#0660AA" stop-opacity="0.02" />
+        </radialGradient>
+      </defs>
+
+      <!-- Atlantic Ocean Backdrop -->
+      <rect x="0" y="0" width="460" height="460" rx="18" fill="#E6F2FC" />
+
+      <!-- Palm Beach County Landmass Silhouette -->
+      <path
+        d="M 0 0 L 296 0 L 308 42 L 320 96 L 332 162 L 336 220 L 330 282 L 318 352 L 302 426 L 292 460 L 0 460 Z"
+        fill="#FFFFFF"
+        stroke="#BADAF5"
+        stroke-width="2"
+      />
+
+      <!-- Major Highway Corridors (Turnpike & I-95) -->
+      <path d="M 192 20 Q 204 180 218 445" fill="none" stroke="#DCE8F4" stroke-width="3" stroke-dasharray="6 4" />
+      <path d="M 270 15 Q 290 190 264 445" fill="none" stroke="#B6CCE2" stroke-width="3.5" />
+      <path d="M 45 208 L 332 208" fill="none" stroke="#DCE8F4" stroke-width="2.5" />
+      <text x="152" y="42" fill="#69798A" font-size="10" font-weight="700" font-family="Inter, sans-serif">TURNPIKE</text>
+      <text x="276" y="34" fill="#0660AA" font-size="10" font-weight="800" font-family="Inter, sans-serif">I-95</text>
+      <text x="358" y="138" fill="#0660AA" font-size="11" font-weight="700" font-family="Inter, sans-serif" opacity="0.65">ATLANTIC</text>
+      <text x="364" y="153" fill="#0660AA" font-size="11" font-weight="700" font-family="Inter, sans-serif" opacity="0.65">OCEAN</text>
+
+      <!-- 25-Mile Target Circumference Circle centered on West Palm Beach -->
+      <circle cx="268" cy="212" r="212" fill="url(#sbRadiusGrad)" stroke="#0660AA" stroke-width="2.2" stroke-dasharray="8 6" />
+      <circle cx="268" cy="212" r="110" fill="none" stroke="#0660AA" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4 4" />
+      <text x="72" y="110" fill="#0660AA" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">25-MILE RADIUS</text>
+
+      <!-- Clickable City Nodes -->
+      {pins.map((pin) => (
+        <a href={`/locations/${pin.slug}/`} class="map-pin-link">
+          <title>{`${pin.name} (${pin.dist}): Click for local junk removal details`}</title>
+          {pin.hq && <circle cx={pin.x} cy={pin.y} r="13" fill="#0660AA" fill-opacity="0.22" />}
+          <circle
+            cx={pin.x}
+            cy={pin.y}
+            r={pin.hq ? 7 : 5}
+            fill={pin.hq ? '#0660AA' : '#090B0E'}
+            stroke="#FFFFFF"
+            stroke-width="2"
+          />
+          <text
+            x={pin.anchor === 'start' ? pin.x + 10 : pin.x - 10}
+            y={pin.y + (pin.dy ?? 4)}
+            text-anchor={pin.anchor}
+            fill={pin.hq ? '#0660AA' : '#090B0E'}
+            font-size={pin.hq ? '11.5' : '10.5'}
+            font-weight={pin.hq ? '800' : '700'}
+            font-family="Plus Jakarta Sans, sans-serif"
+          >
+            {pin.name}
+          </text>
+        </a>
+      ))}
+    </svg>
+  </div>
+</div>

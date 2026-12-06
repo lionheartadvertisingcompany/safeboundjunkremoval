@@ -4,6 +4,7 @@ import QuoteForm from '@/components/QuoteForm.astro';
 import VolumeCalculator from '@/components/VolumeCalculator.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import AeoAnswerBox from '@/components/AeoAnswerBox.astro';
+import CoverageMap from '@/components/CoverageMap.astro';
 import { SITE } from '@/config/site';
 import { SERVICES } from '@/data/services';
 import { LOCATIONS, CORRIDORS } from '@/data/locations';
@@ -323,9 +324,11 @@ const schemaGraph = [
         <span class="eyebrow">Complete 25-Mile Palm Beach Coverage</span>
         <h2>Every City We Serve Within 25 Miles of West Palm Beach</h2>
         <p>
-          Click your city below to check drive times from our Southern Blvd depot, ZIP codes covered, condo COI notes, local bulk-trash rules, and city pricing.
+          Click any city pin or tab below to check drive times from our Southern Blvd depot, ZIP codes covered, condo COI notes, local bulk-trash rules, and city pricing.
         </p>
       </div>
+
+      <CoverageMap />
 
       <div class="corridor-tabs" role="tablist" aria-label="Filter cities by Palm Beach corridor">
         <button type="button" class="corridor-tab active" data-corridor="all" role="tab" aria-selected="true">
